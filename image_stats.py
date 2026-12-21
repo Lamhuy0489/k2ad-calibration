@@ -46,10 +46,19 @@ def stats(path):
                 border_L=border.mean(), border_std=border.std())
 
 
+DEFECTS_ONLY = False  # True: chỉ ảnh lỗi trong test (bổ sung cho lần chạy chỉ có ảnh normal)
+
+
 def mvtec_items(base):
     hits = glob.glob(os.path.join(base, "**", "bottle", "train", "good"), recursive=True)
     root = os.path.dirname(os.path.dirname(os.path.dirname(sorted(hits, key=len)[0])))
     for c in MV_CATS:
+        if DEFECTS_ONLY:
+            for d in sorted(os.listdir(os.path.join(root, c, "test"))):
+                if d != "good":
+                    for f in sorted(glob.glob(os.path.join(root, c, "test", d, "*.png"))):
+                        yield "mvtec", c, "test", f
+            continue
         for split in ["train", "test"]:
             for f in sorted(glob.glob(os.path.join(root, c, split, "good", "*.png"))):
                 yield "mvtec", c, split, f
@@ -63,7 +72,7 @@ def visa_items(base):
     for split in ["train", "test"]:
         for c, items in meta[split].items():
             for it in items:
-                if int(it.get("anomaly", 0)) == 0:
+                if (int(it.get("anomaly", 0)) == 1) == DEFECTS_ONLY and (split == "test" or not DEFECTS_ONLY):
                     yield "visa", c, split, os.path.join(root, it["img_path"])
 
 
@@ -92,10 +101,13 @@ def main(out, base="/kaggle/input"):
 
 
 if __name__ == "__main__":
+    if "--defects-only" in sys.argv:
+        DEFECTS_ONLY = True
+        sys.argv.remove("--defects-only")
     if len(sys.argv) > 2:
         main(sys.argv[1], sys.argv[2])
     elif os.path.isdir("/kaggle/input"):
         os.makedirs("/kaggle/working/imgstats", exist_ok=True)
-        main("/kaggle/working/imgstats/image_stats.csv")
+        main("/kaggle/working/imgstats/" + ("image_stats_defects.csv" if DEFECTS_ONLY else "image_stats.csv"))
     else:
         main(sys.argv[1])
