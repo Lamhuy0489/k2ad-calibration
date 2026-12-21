@@ -44,3 +44,26 @@ Lệch train/test của MVTec AD là lệch quang học toàn cục; lỗi chủ
 - Trượt 1 hoặc 2: kết quả âm. Ghi vào bài hiện tại như một hạn chế.
 
 **Không đổi** giao thức hay tiêu chí sau khi thấy kết quả. Mọi phân tích thêm sẽ được ghi rõ là "post hoc".
+
+---
+
+## Kết quả (thêm sau khi chạy, 2026-12-21; không sửa phần trên)
+
+Chi tiết trong `results/wconf/report_wconf.md`. Số liệu bên dưới cho P1 / P2, α = 0.10, U tự nhiên.
+
+| Tiêu chí | Kết quả |
+|---|---|
+| 1. MVTec FPR(wimg) ∈ [0.08, 0.12] | **ĐẠT**: 0.108 / 0.110 (train 0.197 / 0.159) |
+| 2. MVTec TPR không giảm quá 0.05 | **TRƯỢT**: 0.469 / 0.465 (train 0.966 / 0.941) |
+| 3. VisA không bị làm hỏng | **TRƯỢT**: FPR ổn (0.084 / 0.095), nhưng TPR 0.511 / 0.499 (train 0.749 / 0.731) |
+| 4. Bền với tỉ lệ lỗi | **ĐẠT**: wimg 0.009 / 0.005 so với tail 0.066 / 0.046 |
+| 5. Thống kê ảnh tốt hơn điểm số | **ĐẠT** |
+
+**Phán quyết theo quy tắc đã đăng ký: trượt tiêu chí 2, nên đây là kết quả âm.**
+
+**Chẩn đoán cơ chế (post hoc, chỉ split 0, P1):**
+- Trong weighted conformal, p(x) ≥ w(x) / (Σw_cal + w(x)). Ảnh có trọng số lớn **không thể bị gắn cờ**. Trên MVTec, mọi ảnh test đều lệch nên trọng số lớn (trung vị 4.8–7.5; ESS của calib chỉ khoảng 14). Kết quả là 32–50% ảnh lỗi không thể bị gắn cờ.
+- **Giả định "thống kê ảnh mù với lỗi" sai một phần.** Trên VisA với U tự nhiên (57% lỗi), trọng số trung vị của ảnh lỗi là 7.6, so với 0.67 của ảnh normal. Bộ phân loại đã học được "tính lỗi" từ thống kê ảnh. Khi π thấp (5%), hiện tượng này gần như biến mất và TPR trên VisA trở về mức baseline (0.724 so với 0.749).
+- **Theo category:** carpet, leather, tile tách gần hoàn hảo, nên trọng số cực đoan: FPR về 0 nhưng TPR chỉ còn 0.07–0.16. Wood và toothbrush gần như không được sửa.
+
+**Quan sát phụ (post hoc):** neo đuôi thấp đơn giản (bản không bù của Choi) trên MVTec với π tự nhiên cho FPR 0.074 / 0.061 và TPR 0.917 / 0.892, tốt hơn nhiều so với wimg. Nhưng nó trôi theo tỉ lệ lỗi: FPR lên 0.139 / 0.106 khi π thấp. Phù hợp với phân tích của Choi.
