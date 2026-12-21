@@ -15,7 +15,7 @@ We study this question on MVTec AD (15 categories) and VisA (12 categories), wit
 We report three findings.
 1. **The theoretical χ_d null does not transfer to small data.** After fine-tuning on 36–234 normal images, embedding norms match χ_256 on the training images (mean 16.0 ≈ √256). Unseen normal images, however, fall far below it (median ρ ≈ 11). The χ_d threshold flags 93–95% of held-out normal images at nominal α = 5–10%.
 2. **Split-conformal calibration on held-out normal training images is valid within the training distribution.** It gives a false-positive rate (FPR) of 0.035–0.044 at α = 0.05 and 0.088–0.095 at α = 0.10 for all four detectors, consistent with its finite-sample Beta law.
-3. **The official MVTec AD test/good images are not exchangeable with train/good; VisA's are.** On MVTec AD the same thresholds give FPR 0.12–0.20 at α = 0.10, significant for three of the four detectors (one-sided Wilcoxon over categories, p = 0.0008–0.037). The inflation concentrates in a few categories (up to 0.70 on *leather*). A simple, label-free score-shift statistic predicts it (Spearman ρ = 0.64–0.85). On VisA, the identical pipeline gives FPR 0.087–0.099 on test/good (p ≥ 0.48) and a shift statistic of 0.49–0.52. The inflation is therefore a property of MVTec AD's test normals, not of the calibration procedure or the detectors, and plausibly accounts for much of the MVTec-vs-VisA contrast reported under synthetic corruption: applying that work's few-shot rank rule to our clean scores already yields a 0.07–0.09 FAR gap between the two datasets.
+3. **The official MVTec AD test/good images are not exchangeable with train/good; VisA's are.** On MVTec AD the same thresholds give FPR 0.12–0.20 at α = 0.10, significant for three of the four detectors (one-sided Wilcoxon over categories, p = 0.0008–0.037). The inflation concentrates in a few categories (up to 0.70 on *leather*). A simple, label-free score-shift statistic predicts it (Spearman ρ = 0.64–0.85). On VisA, the identical pipeline gives FPR 0.087–0.099 on test/good (p ≥ 0.48) and a shift statistic of 0.49–0.52. The inflation is therefore a property of MVTec AD's test normals, not of the calibration procedure or the detectors, and is visible in simple photometric statistics: a linear classifier on 15 image statistics separates MVTec AD test normals from training normals in 12 of 15 categories, and in 0 of 12 VisA categories. It plausibly accounts for much of the MVTec-vs-VisA contrast reported under synthetic corruption: applying that work's few-shot rank rule to our clean scores already yields a 0.07–0.09 FAR gap between the two datasets.
 
 Consistent with prior shift studies, re-calibrating on a disjoint half of test/good restores FPR ≤ α (0.081–0.083 at α = 0.10). Pooling those images with the training calibration set does not. This implies that protocols which pool official test normals into a calibration pool assume an exchangeability that holds on VisA but fails on MVTec AD.
 We recommend that small-data anomaly-detection benchmarks report FPR at a fixed α on held-out *and* deployment-condition normals, together with the smallest attainable α.
@@ -212,7 +212,15 @@ On VisA (12 categories, 10 splits), image AUROC is 0.894 for P1, 0.895 for P2 an
 
 **Interpretation.**
 - The pipeline, the split protocol and the detectors are shared between the two datasets. The inflation on MVTec AD therefore cannot be blamed on our code or on conformal calibration itself.
-- A plausible cause is data collection: VisA's normal images appear to be split at random into train and test from one pool, whereas MVTec AD's test/good images may have been acquired separately [speculative; CHECK Zou et al., 2022 and Bergmann et al., 2021].
+- **Low-level image statistics locate the cause in acquisition.** We computed 15 model-free statistics per normal image (`image_stats.py`, `analyze_imgstats.py`): luminance mean, std and 1st/99th percentiles; mean R, G, B; saturation; Laplacian sharpness; median-filter noise; gradient magnitude; gradient centroid; and border luminance. Image size and colour mode are identical between train and test in every category.
+  - A cross-validated logistic classifier on these statistics separates test/good from train/good in **12 of 15 MVTec AD categories** (permutation p ≤ 0.02, median CV AUROC 0.87; carpet 1.00, leather 1.00, screw 1.00, metal_nut 0.98, hazelnut 0.96). It separates them in **0 of 12 VisA categories** (median 0.51).
+  - Univariately, 52% of (category, statistic) pairs differ on MVTec AD after Benjamini–Hochberg correction, against 0% on VisA.
+  - The differences are global photometric shifts. Leather test normals are more saturated (+3.2 train IQR). Carpet, hazelnut and metal_nut test normals have brighter dark regions and background (+1.7 to +2.7 IQR). Screw test normals are darker (−1.5 to −1.7 IQR).
+  - This is consistent with MVTec AD's test normals having been captured under different illumination or camera settings, while VisA's normals come from a single pool. The data show the shift but not its physical source [likely].
+  - The MVTec AD paper states that images were acquired under highly controlled illumination, with illumination deliberately varied for some object classes [Bergmann et al., 2019; CHECK exact wording and which classes]. Such deliberate variation should affect train and test alike, so it does not by itself explain a train/test difference. We found no report of a systematic photometric difference between the train/good and test/good images of the original MVTec AD. Benchmarks that study illumination shift do so by design: MVTec AD 2 adds brighter and darker test splits, and ShiftBench [2026, CHECK] applies synthetic shifts to MVTec AD test images.
+- Image-level separability does **not** predict which MVTec AD categories inflate FPR (Spearman −0.15 to 0.19 across categories, all n.s.). Screw, for example, is perfectly separable by brightness, yet PatchCore's FPR there is not among the worst.
+  - The photometric shift is nearly universal on MVTec AD. Whether it inflates FPR depends on how sensitive each detector's features are to it. This matches the moderate cross-detector agreement in §4.3 [likely].
+  - It also suggests a practical check that needs no detector at all: compare simple image statistics between calibration and deployment normals.
 - Thai & Nguyen [2026] report the same dataset contrast under synthetic corruptions, with a different scorer and few-shot calibration, and leave it unexplained. Our results reproduce the contrast on *clean* images with three further detectors, and the hold control shows it is not a calibration artefact.
 - To connect the two results directly, we applied their thresholding rule to our clean scores (`sim_loio.py`). For each split we drew k ∈ {4, 8} support images from calib, 200 times, and alarmed when p = (1 + #{support ≥ s})/(k + 1) ≤ 0.20. Under exchangeability, the expected FAR is 0.200 (k = 4) and 0.111 (k = 8).
 
@@ -262,16 +270,17 @@ Cost:
 - Test/good has only 12–60 images per category, so per-category FPR is noisy. The 10 splits share one test set.
 - §4.4 uses half of test/good for calibration, so FPR there is estimated on 6–30 images.
 - We did not try covariate-shift weighted conformal [Tibshirani et al., 2019].
-- We have not identified the physical cause of the MVTec AD shift (lighting, session, camera). MVTec LOCO and MVTec AD 2 would show whether it recurs in other MVTec acquisitions.
+- Image statistics show that MVTec AD's test normals differ photometrically from its training normals, but not why (lighting, session, camera settings); only the dataset authors could confirm. MVTec LOCO and MVTec AD 2 would show whether the shift recurs in other MVTec acquisitions.
 
 ## 6. Reproducibility
 
-Code: `run_stage1.py` (P1, P2, A; `--dataset visa` for VisA), `sim_loio.py` (§4.3b few-shot rule), `run_stage2.py` + `polarreg.py` (B), `analyze_calib.py` (§4.2–4.4), `make_figs.py`.
+Code: `run_stage1.py` (P1, P2, A; `--dataset visa` for VisA), `sim_loio.py` (§4.3b few-shot rule), `image_stats.py` + `analyze_imgstats.py` (§4.3b image statistics), `run_stage2.py` + `polarreg.py` (B), `analyze_calib.py` (§4.2–4.4), `make_figs.py`.
 
 Compute (one Kaggle T4):
 - stage 1: 3.0 h for 10 splits;
 - B: 1.7 h (pilot, split 0, 1000 steps) + 1.0 h (splits 1–2, 300 steps);
-- VisA stage 1: 1.7 h for 10 splits (full memory bank).
+- VisA stage 1: 1.7 h for 10 splits (full memory bank);
+- image statistics: 0.5 h CPU for 13,717 normal images.
 
 ## References
 

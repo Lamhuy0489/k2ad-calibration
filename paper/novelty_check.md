@@ -91,3 +91,15 @@ Phạm vi: tìm kiếm web và tóm tắt arXiv. **Đã đọc toàn văn Thai &
 - **Kết luận:** lệch sạch của MVTec có khả năng giải thích phần lớn tương phản họ thấy. [Có khả năng cao]
 - **Không phải tái lập:** scorer khác (ta dùng bank dựng từ fit, họ dùng PCA k-shot), và họ không báo FAR sạch trên VisA nên không tách được chính xác.
 - **Cách viết trong bài:** "consistent with / plausibly accounts for a large part". Không viết "explains".
+
+## Thống kê ảnh (2026-12-21, `results/imgstats/report_imgstats.md`)
+
+- **MVTec:** chỉ với 15 thống kê ảnh đơn giản (độ sáng, màu, độ bão hòa, độ nét...), logistic đã tách được test/good khỏi train/good ở 12/15 category; trung vị CV AUROC 0.87, carpet/leather/screw ≈ 1.0. **VisA:** 0/12 category (trung vị 0.51). [Chắc chắn]
+- **Bản chất là lệch quang học toàn cục.** Leather: test bão hòa màu hơn. Carpet, hazelnut, metal_nut: test sáng hơn ở vùng tối và nền. Screw: test tối hơn. Phù hợp với việc ảnh test được chụp ở điều kiện ánh sáng hoặc cài đặt camera khác. [Có khả năng cao]
+- **Mức tách được không dự đoán được category nào bị thổi FPR** (ρ ≈ 0). Lệch quang học có gần như khắp MVTec; nó có làm hỏng ngưỡng hay không tùy độ nhạy của detector.
+- **Tính mới:** chưa thấy bài nào báo rằng test/good của MVTec AD tách được khỏi train/good bằng thống kê ảnh đơn giản. [Có khả năng cao, theo phạm vi tìm kiếm đã làm] Đây là bổ sung mạnh nhất cho đóng góp 3, và cũng trả lời trực tiếp câu hỏi Thai & Nguyen để ngỏ.
+- **Rủi ro cần kiểm tra:** có thể đã có bài về "dataset bias" hoặc "shortcut" của MVTec AD báo điều tương tự. Nên tìm thêm với các từ khóa này trước khi nộp.
+- **Tra cứu nhanh 2026-12-21:** không thấy nguồn nào báo lệch quang học giữa train/good và test/good của MVTec AD gốc.
+  - Bài MVTec AD (CVPR 2019) nói ảnh được chụp dưới ánh sáng kiểm soát chặt, và với một số lớp vật thể thì ánh sáng được thay đổi có chủ đích. Cần đọc lại để biết lớp nào và có áp dụng riêng cho test không.
+  - Các bài về shift như MVTec AD 2, ShiftBench (arXiv 2612.00491) và SPARC (arXiv 2608.18585) đều dùng shift được thiết kế hoặc tổng hợp.
+  - Nguồn: https://www.mvtec.com/fileadmin/Redaktion/mvtec.com/05_research_teaching/datasets/mvtec_ad.pdf, https://arxiv.org/pdf/2612.00491, https://arxiv.org/pdf/2608.18585
