@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Phân tích thống kê ảnh: train/good vs test/good khác nhau ở đâu, MVTec AD so với VisA.
 
-Dùng: python3 analyze_imgstats.py <image_stats.csv> <calib_mvtec_dir> <calib_visa_dir> <out_dir>
+Dùng: python3 analyze_imgstats.py <image_stats.csv[,more.csv]> <out_dir> <ds=calib_dir> [<ds=calib_dir> ...]
+  ví dụ: ... results/imgstats/image_stats.csv results/imgstats mvtec=results/calib visa=results/calib_visa
   1. AUROC đơn biến (test/good vs train/good) cho từng thống kê, từng category; Mann–Whitney + BH.
   2. AUROC đa biến (logistic, CV 5-fold lặp 5 lần) và null hoán vị (50 lần): ảnh có tách được không.
   3. Spearman giữa mức tách được và độ thổi FPR (Δ@0.10) / shift AUROC của detector.
@@ -45,9 +46,12 @@ def md(df, f="{:.3f}"):
     return df.to_markdown() if f == "{}" else df.to_markdown(floatfmt=f[2:-1])
 
 
-def main(csv, cal_mv, cal_visa, out):
+def main(csv, out, cals):
     os.makedirs(out, exist_ok=True)
-    S = pd.read_csv(csv)
+    S = pd.concat([pd.read_csv(c) for c in csv.split(",")], ignore_index=True)
+    S = S[S.ds.isin(cals)]
+    # chỉ giữ ảnh normal: ảnh lỗi trong test nhận biết theo đường dẫn
+    S = S[~((S.split == "test") & ~S.img.str.contains("/good/|/Normal/", regex=True))]
     L = ["# Thống kê ảnh: train/good vs test/good\n",
          f"Số ảnh: {len(S)} ({S.groupby(['ds', 'split']).size().to_dict()})\n"]
 
@@ -108,7 +112,7 @@ def main(csv, cal_mv, cal_visa, out):
 
     # 3. Liên hệ với detector
     L.append("\n## 3. Liên hệ với độ thổi FPR và shift AUROC của detector (Spearman qua category)\n")
-    for ds, cal in [("mvtec", cal_mv), ("visa", cal_visa)]:
+    for ds, cal in cals.items():
         R = pd.read_csv(os.path.join(cal, "e1_e2_per_split.csv"))
         R = R[R.det.isin(DETS)]
         C = R.groupby(["det", "cat"]).agg(dfpr=("fpr_test@0.1", "mean"), h=("fpr_hold@0.1", "mean"),
@@ -125,4 +129,4 @@ def main(csv, cal_mv, cal_visa, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(sys.argv[1], sys.argv[2], dict(a.split("=", 1) for a in sys.argv[3:]))

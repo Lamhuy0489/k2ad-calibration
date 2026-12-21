@@ -40,13 +40,13 @@ def fig1(cal, out):
     fig.tight_layout(); fig.savefig(os.path.join(out, "fig1_fpr_hold_vs_test.png"), dpi=200); plt.close(fig)
 
 
-def fig4(mv, visa, out):
+def fig4(mv, others, out):
     """MVTec vs VisA, cùng trục: FPR test/good theo category ở α = 0.10."""
     fig, axs = plt.subplots(1, 3, figsize=(7.8, 2.8), sharex=True, sharey=True)
     for ax, det in zip(axs, ORDER[:3]):
         ax.plot([0, 0.75], [0, 0.75], color=INK2, lw=1, ls="--")
         ax.axhline(0.1, color=INK2, lw=0.8, ls=":")
-        for d, col, lab in [(mv, C[0], "MVTec AD (15)"), (visa, C[1], "VisA (12)")]:
+        for d, col, lab in [(mv, C[0], "MVTec AD (15)")] + [(o, C[1 + i], n) for i, (o, n) in enumerate(others)]:
             R = pd.read_csv(os.path.join(d, "e1_e2_per_split.csv"))
             g = R[R.det == det].groupby("cat")[["fpr_hold@0.1", "fpr_test@0.1"]].mean()
             ax.scatter(g["fpr_hold@0.1"], g["fpr_test@0.1"], s=28, color=col, edgecolor="white", linewidth=1.2,
@@ -56,7 +56,7 @@ def fig4(mv, visa, out):
         ax.set_xlabel("FPR on held-out train/good")
     axs[0].set_ylabel("FPR on official test/good")
     axs[0].legend(frameon=False, fontsize=7.5, loc="upper left")
-    fig.suptitle("Same pipeline, same splits: inflation on MVTec AD, none on VisA (α = 0.10)",
+    fig.suptitle("Same pipeline, same splits: FPR on held-out vs official test normals (α = 0.10)",
                  fontsize=9.5, color=INK, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "fig4_mvtec_vs_visa.png"), dpi=200); plt.close(fig)
 
@@ -108,5 +108,6 @@ def fig3(cal, out):
 if __name__ == "__main__":
     cal, s2p, s2f = sys.argv[1:4]
     fig1(cal, cal); fig2(s2p, s2f, cal); fig3(cal, cal)
-    if len(sys.argv) > 4:
-        fig4(cal, sys.argv[4], cal)
+    if len(sys.argv) > 4:  # thêm các thư mục calib khác: results/calib_visa results/calib_mpdd
+        names = {"calib_visa": "VisA (12)", "calib_mpdd": "MPDD (6)"}
+        fig4(cal, [(d, names.get(os.path.basename(d.rstrip("/")), d)) for d in sys.argv[4:]], cal)
