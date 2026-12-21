@@ -49,19 +49,22 @@ def stats(path):
 DEFECTS_ONLY = False  # True: chỉ ảnh lỗi trong test (bổ sung cho lần chạy chỉ có ảnh normal)
 
 
-def mvtec_items(base):
-    hits = glob.glob(os.path.join(base, "**", "bottle", "train", "good"), recursive=True)
+MPDD_CATS = ["bracket_black", "bracket_brown", "bracket_white", "connector", "metal_plate", "tubes"]
+
+
+def mvtec_items(base, ds="mvtec", anchor="bottle", cats=MV_CATS):
+    hits = glob.glob(os.path.join(base, "**", anchor, "train", "good"), recursive=True)
     root = os.path.dirname(os.path.dirname(os.path.dirname(sorted(hits, key=len)[0])))
-    for c in MV_CATS:
+    for c in cats:
         if DEFECTS_ONLY:
             for d in sorted(os.listdir(os.path.join(root, c, "test"))):
                 if d != "good":
                     for f in sorted(glob.glob(os.path.join(root, c, "test", d, "*.png"))):
-                        yield "mvtec", c, "test", f
+                        yield ds, c, "test", f
             continue
         for split in ["train", "test"]:
             for f in sorted(glob.glob(os.path.join(root, c, split, "good", "*.png"))):
-                yield "mvtec", c, split, f
+                yield ds, c, split, f
 
 
 def visa_items(base):
@@ -76,12 +79,25 @@ def visa_items(base):
                     yield "visa", c, split, os.path.join(root, it["img_path"])
 
 
+def mpdd_items(base):
+    """MPDD: định dạng như MVTec AD; chạy cả ảnh normal và ảnh lỗi trong một lượt."""
+    global DEFECTS_ONLY
+    old = DEFECTS_ONLY
+    for flag in (False, True):
+        DEFECTS_ONLY = flag
+        yield from mvtec_items(base, "mpdd", "bracket_black", MPDD_CATS)
+    DEFECTS_ONLY = old
+
+
+GENS = None  # None = MVTec + VisA
+
+
 def main(out, base="/kaggle/input"):
     import csv
     t0, n = time.time(), 0
     with open(out, "w", newline="") as fh:
         w = None
-        for gen in [mvtec_items, visa_items]:
+        for gen in (GENS or [mvtec_items, visa_items]):
             try:
                 items = list(gen(base))
             except (IndexError, FileNotFoundError) as e:
@@ -101,6 +117,9 @@ def main(out, base="/kaggle/input"):
 
 
 if __name__ == "__main__":
+    if "--mpdd" in sys.argv:
+        GENS = [mpdd_items]
+        sys.argv.remove("--mpdd")
     if "--defects-only" in sys.argv:
         DEFECTS_ONLY = True
         sys.argv.remove("--defects-only")
@@ -108,6 +127,7 @@ if __name__ == "__main__":
         main(sys.argv[1], sys.argv[2])
     elif os.path.isdir("/kaggle/input"):
         os.makedirs("/kaggle/working/imgstats", exist_ok=True)
-        main("/kaggle/working/imgstats/" + ("image_stats_defects.csv" if DEFECTS_ONLY else "image_stats.csv"))
+        main("/kaggle/working/imgstats/" + ("image_stats_mpdd.csv" if GENS else
+                                            "image_stats_defects.csv" if DEFECTS_ONLY else "image_stats.csv"))
     else:
         main(sys.argv[1])

@@ -43,10 +43,13 @@ def log(*a):
 
 
 # ----------------------------------------------------------------------------- dữ liệu
-def find_root(base):
-    hits = glob.glob(os.path.join(base, "**", "bottle", "train", "good"), recursive=True)
+MPDD_CATS = ["bracket_black", "bracket_brown", "bracket_white", "connector", "metal_plate", "tubes"]
+
+
+def find_root(base, anchor="bottle"):
+    hits = glob.glob(os.path.join(base, "**", anchor, "train", "good"), recursive=True)
     if not hits:
-        raise FileNotFoundError(f"Không tìm thấy MVTec AD dưới {base}")
+        raise FileNotFoundError(f"Không tìm thấy {anchor}/train/good dưới {base}")
     return os.path.dirname(os.path.dirname(os.path.dirname(sorted(hits, key=len)[0])))
 
 
@@ -347,7 +350,7 @@ def main():
     ap.add_argument("--coreset", type=float, default=1.0)  # 1.0 = bank đầy đủ (PatchCore-100%)
     ap.add_argument("--cats", default="all")
     ap.add_argument("--mock", action="store_true")
-    ap.add_argument("--dataset", default="mvtec", choices=["mvtec", "visa"])
+    ap.add_argument("--dataset", default="mvtec", choices=["mvtec", "visa", "mpdd"])
     a = ap.parse_args()
     global MASK_ANY, list_category
     if a.dataset == "visa":
@@ -366,6 +369,9 @@ def main():
     elif a.dataset == "visa":
         root = find_root_visa(a.data)
         cats = VISA_CATS if a.cats == "all" else a.cats.split(",")
+    elif a.dataset == "mpdd":  # cùng định dạng thư mục với MVTec AD
+        root = find_root(a.data, "bracket_black")
+        cats = MPDD_CATS if a.cats == "all" else a.cats.split(",")
     else:
         root = find_root(a.data)
         cats = CATS if a.cats == "all" else a.cats.split(",")
