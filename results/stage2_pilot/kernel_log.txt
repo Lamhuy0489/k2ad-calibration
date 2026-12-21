@@ -1,0 +1,100 @@
+[{"stream_name":"stdout","time":8.317299461,"data":"11:48:48 device cuda Tesla T4 args {'data': '/kaggle/input', 'out': '/kaggle/working/stage2', 'K': 1, 'seed': 0, 'batch': 32, 'views': 4, 'lr_bb': 2e-05, 'lr_proj': 0.001, 'cats': 'all', 'mock': False, 'eval_steps': ''}\n"}
+,{"stream_name":"stdout","time":22.136923598,"data":"Downloading: \"https://github.com/facebookresearch/dinov2/zipball/main\" to /root/.cache/torch/hub/main.zip\n"}
+,{"stream_name":"stderr","time":22.879045226,"data":"/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)\n"}
+,{"stream_name":"stderr","time":22.879074096,"data":"  warnings.warn(\"xFormers is not available (SwiGLU)\")\n"}
+,{"stream_name":"stderr","time":22.883586917,"data":"/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)\n"}
+,{"stream_name":"stderr","time":22.883608124,"data":"  warnings.warn(\"xFormers is not available (Attention)\")\n"}
+,{"stream_name":"stderr","time":22.884702714,"data":"/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)\n"}
+,{"stream_name":"stderr","time":22.884739923,"data":"  warnings.warn(\"xFormers is not available (Block)\")\n"}
+,{"stream_name":"stdout","time":23.261131102,"data":"Downloading: \"https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth\" to /root/.cache/torch/hub/checkpoints/dinov2_vits14_pretrain.pth\n"}
+,{"stream_name":"stderr","time":23.695059919,"data":"\r  0%|          | 0.00/84.2M [00:00\u003c?, ?B/s]\r  9%|▉         | 7.75M/84.2M [00:00\u003c00:00, 80.8MB/s]\r 44%|████▎     | 36.8M/84.2M [00:00\u003c00:00, 212MB/s] \r 84%|████████▍ | 70.8M/84.2M [00:00\u003c00:00, 278MB/s]\r100%|██████████| 84.2M/84.2M [00:00\u003c00:00, 276MB/s]\n"}
+,{"stream_name":"stderr","time":43.668333435,"data":"/kaggle/src/script.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":43.668395755,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":43.668401687,"data":"  return a + r, dict(align=float(a), polarreg=float(r))\n"}
+,{"stream_name":"stdout","time":92.845229725,"data":"11:50:13   bottle k=0 bước 100: align=0.0375 pr=0.0905 rho_fit=14.81/√d=16.00 KS_fit=0.470 KS_cal=0.830 erank=30.3 AUROC(-rho)=0.791 (53s)\n"}
+,{"stream_name":"stdout","time":169.065523978,"data":"11:51:29   bottle k=0 bước 300: align=0.0197 pr=0.0371 rho_fit=16.34/√d=16.00 KS_fit=0.208 KS_cal=0.968 erank=35.0 AUROC(-rho)=0.937 (130s)\n"}
+,{"stream_name":"stdout","time":404.620078382,"data":"11:55:24   bottle k=0 bước 1000: align=0.0098 pr=0.0064 rho_fit=16.91/√d=16.00 KS_fit=0.578 KS_cal=0.976 erank=35.5 AUROC(-rho)=0.956 (365s)\n"}
+,{"stream_name":"stdout","time":404.695593009,"data":"11:55:25 bottle xong (tổng 383s)\n"}
+,{"stream_name":"stderr","time":404.806328853,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":488.62666069,"data":"11:56:48   cable k=0 bước 100: align=0.0346 pr=0.0599 rho_fit=15.72/√d=16.00 KS_fit=0.232 KS_cal=0.978 erank=35.5 AUROC(-rho)=0.776 (69s)\n"}
+,{"stream_name":"stdout","time":580.341296543,"data":"11:58:20   cable k=0 bước 300: align=0.0153 pr=0.0154 rho_fit=16.56/√d=16.00 KS_fit=0.306 KS_cal=1.000 erank=37.6 AUROC(-rho)=0.817 (161s)\n"}
+,{"stream_name":"stdout","time":828.027510202,"data":"12:02:28   cable k=0 bước 1000: align=0.0071 pr=0.0016 rho_fit=16.81/√d=16.00 KS_fit=0.519 KS_cal=1.000 erank=37.7 AUROC(-rho)=0.846 (408s)\n"}
+,{"stream_name":"stdout","time":828.09537665,"data":"12:02:28 cable xong (tổng 806s)\n"}
+,{"stream_name":"stderr","time":828.188418197,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":908.976049785,"data":"12:03:49   capsule k=0 bước 100: align=0.0539 pr=0.1135 rho_fit=15.67/√d=16.00 KS_fit=0.285 KS_cal=0.822 erank=31.3 AUROC(-rho)=0.830 (67s)\n"}
+,{"stream_name":"stdout","time":997.072356001,"data":"12:05:17   capsule k=0 bước 300: align=0.0280 pr=0.0345 rho_fit=16.51/√d=16.00 KS_fit=0.294 KS_cal=0.976 erank=36.9 AUROC(-rho)=0.784 (155s)\n"}
+,{"stream_name":"stdout","time":1242.962055739,"data":"12:09:23   capsule k=0 bước 1000: align=0.0132 pr=0.0033 rho_fit=17.04/√d=16.00 KS_fit=0.624 KS_cal=0.996 erank=37.6 AUROC(-rho)=0.810 (401s)\n"}
+,{"stream_name":"stdout","time":1243.037687643,"data":"12:09:23 capsule xong (tổng 1221s)\n"}
+,{"stream_name":"stderr","time":1243.150445838,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":1333.458192896,"data":"12:10:53   carpet k=0 bước 100: align=0.1103 pr=0.1772 rho_fit=13.41/√d=16.00 KS_fit=0.756 KS_cal=0.866 erank=34.7 AUROC(-rho)=0.906 (71s)\n"}
+,{"stream_name":"stdout","time":1425.028199374,"data":"12:12:25   carpet k=0 bước 300: align=0.0716 pr=0.0615 rho_fit=14.69/√d=16.00 KS_fit=0.550 KS_cal=0.893 erank=38.5 AUROC(-rho)=0.739 (163s)\n"}
+,{"stream_name":"stdout","time":1674.265077892,"data":"12:16:34   carpet k=0 bước 1000: align=0.0393 pr=0.0216 rho_fit=16.51/√d=16.00 KS_fit=0.303 KS_cal=0.981 erank=44.7 AUROC(-rho)=0.587 (412s)\n"}
+,{"stream_name":"stdout","time":1674.350104208,"data":"12:16:34 carpet xong (tổng 1653s)\n"}
+,{"stream_name":"stderr","time":1674.80612779,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":1739.040190602,"data":"12:17:39   grid k=0 bước 100: align=0.0264 pr=0.1262 rho_fit=15.99/√d=16.00 KS_fit=0.252 KS_cal=0.438 erank=33.9 AUROC(-rho)=0.698 (53s)\n"}
+,{"stream_name":"stdout","time":1816.870843999,"data":"12:18:57   grid k=0 bước 300: align=0.0205 pr=0.0555 rho_fit=15.70/√d=16.00 KS_fit=0.256 KS_cal=0.677 erank=39.2 AUROC(-rho)=0.824 (131s)\n"}
+,{"stream_name":"stdout","time":2052.490807074,"data":"12:22:52   grid k=0 bước 1000: align=0.0154 pr=0.0084 rho_fit=16.72/√d=16.00 KS_fit=0.374 KS_cal=0.621 erank=43.3 AUROC(-rho)=0.718 (367s)\n"}
+,{"stream_name":"stdout","time":2052.578901685,"data":"12:22:52 grid xong (tổng 2031s)\n"}
+,{"stream_name":"stderr","time":2052.703041695,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":2155.220359982,"data":"12:24:35   hazelnut k=0 bước 100: align=0.0269 pr=0.0811 rho_fit=16.39/√d=16.00 KS_fit=0.240 KS_cal=0.874 erank=54.2 AUROC(-rho)=0.734 (79s)\n"}
+,{"stream_name":"stdout","time":2253.88547201,"data":"12:26:14   hazelnut k=0 bước 300: align=0.0132 pr=0.0271 rho_fit=16.74/√d=16.00 KS_fit=0.349 KS_cal=0.971 erank=60.3 AUROC(-rho)=0.853 (177s)\n"}
+,{"stream_name":"stdout","time":2511.501341011,"data":"12:30:31   hazelnut k=0 bước 1000: align=0.0084 pr=0.0022 rho_fit=17.06/√d=16.00 KS_fit=0.603 KS_cal=0.993 erank=63.5 AUROC(-rho)=0.913 (435s)\n"}
+,{"stream_name":"stdout","time":2511.603057123,"data":"12:30:31 hazelnut xong (tổng 2490s)\n"}
+,{"stream_name":"stderr","time":2511.70867654,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":2591.910171539,"data":"12:31:52   leather k=0 bước 100: align=0.1181 pr=0.1587 rho_fit=13.86/√d=16.00 KS_fit=0.665 KS_cal=0.930 erank=33.3 AUROC(-rho)=0.626 (66s)\n"}
+,{"stream_name":"stdout","time":2679.030455018,"data":"12:33:19   leather k=0 bước 300: align=0.0546 pr=0.1005 rho_fit=14.53/√d=16.00 KS_fit=0.558 KS_cal=0.998 erank=38.3 AUROC(-rho)=0.922 (153s)\n"}
+,{"stream_name":"stdout","time":2924.091052946,"data":"12:37:24   leather k=0 bước 1000: align=0.0270 pr=0.0094 rho_fit=16.33/√d=16.00 KS_fit=0.222 KS_cal=1.000 erank=40.3 AUROC(-rho)=0.929 (398s)\n"}
+,{"stream_name":"stdout","time":2924.193292055,"data":"12:37:24 leather xong (tổng 2902s)\n"}
+,{"stream_name":"stderr","time":2924.664629098,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":2986.887708077,"data":"12:38:27   metal_nut k=0 bước 100: align=0.0391 pr=0.0808 rho_fit=15.59/√d=16.00 KS_fit=0.383 KS_cal=0.966 erank=31.6 AUROC(-rho)=0.741 (53s)\n"}
+,{"stream_name":"stdout","time":3063.103360863,"data":"12:39:43   metal_nut k=0 bước 300: align=0.0169 pr=0.0226 rho_fit=16.28/√d=16.00 KS_fit=0.218 KS_cal=0.977 erank=35.7 AUROC(-rho)=0.850 (129s)\n"}
+,{"stream_name":"stdout","time":3297.974371219,"data":"12:43:38   metal_nut k=0 bước 1000: align=0.0080 pr=0.0009 rho_fit=16.88/√d=16.00 KS_fit=0.565 KS_cal=0.986 erank=36.4 AUROC(-rho)=0.767 (364s)\n"}
+,{"stream_name":"stdout","time":3298.086969121,"data":"12:43:38 metal_nut xong (tổng 3276s)\n"}
+,{"stream_name":"stderr","time":3298.242155192,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":3374.395854085,"data":"12:44:54   pill k=0 bước 100: align=0.0489 pr=0.0615 rho_fit=15.84/√d=16.00 KS_fit=0.230 KS_cal=0.985 erank=41.3 AUROC(-rho)=0.699 (63s)\n"}
+,{"stream_name":"stdout","time":3458.777560106,"data":"12:46:19   pill k=0 bước 300: align=0.0199 pr=0.0243 rho_fit=16.23/√d=16.00 KS_fit=0.222 KS_cal=1.000 erank=44.5 AUROC(-rho)=0.749 (148s)\n"}
+,{"stream_name":"stdout","time":3701.060583223,"data":"12:50:21   pill k=0 bước 1000: align=0.0083 pr=0.0012 rho_fit=16.89/√d=16.00 KS_fit=0.549 KS_cal=1.000 erank=45.4 AUROC(-rho)=0.690 (390s)\n"}
+,{"stream_name":"stdout","time":3701.182434707,"data":"12:50:21 pill xong (tổng 3679s)\n"}
+,{"stream_name":"stderr","time":3701.296662195,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":3776.592631992,"data":"12:51:36   screw k=0 bước 100: align=0.0365 pr=0.1360 rho_fit=15.99/√d=16.00 KS_fit=0.205 KS_cal=0.566 erank=36.5 AUROC(-rho)=0.708 (62s)\n"}
+,{"stream_name":"stdout","time":3859.884444792,"data":"12:53:00   screw k=0 bước 300: align=0.0252 pr=0.0659 rho_fit=16.24/√d=16.00 KS_fit=0.186 KS_cal=0.737 erank=44.7 AUROC(-rho)=0.655 (145s)\n"}
+,{"stream_name":"stdout","time":4100.933624649,"data":"12:57:01   screw k=0 bước 1000: align=0.0160 pr=0.0170 rho_fit=16.97/√d=16.00 KS_fit=0.557 KS_cal=0.900 erank=49.5 AUROC(-rho)=0.573 (386s)\n"}
+,{"stream_name":"stdout","time":4101.065690839,"data":"12:57:01 screw xong (tổng 4079s)\n"}
+,{"stream_name":"stderr","time":4101.18033752,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":4173.42849245,"data":"12:58:13   tile k=0 bước 100: align=0.0879 pr=0.1261 rho_fit=15.21/√d=16.00 KS_fit=0.372 KS_cal=0.963 erank=33.0 AUROC(-rho)=0.903 (60s)\n"}
+,{"stream_name":"stdout","time":4255.72744954,"data":"12:59:36   tile k=0 bước 300: align=0.0382 pr=0.0467 rho_fit=16.25/√d=16.00 KS_fit=0.210 KS_cal=0.995 erank=37.0 AUROC(-rho)=0.900 (143s)\n"}
+,{"stream_name":"stdout","time":4495.751760142,"data":"13:03:36   tile k=0 bước 1000: align=0.0200 pr=0.0071 rho_fit=17.07/√d=16.00 KS_fit=0.645 KS_cal=1.000 erank=38.6 AUROC(-rho)=0.864 (383s)\n"}
+,{"stream_name":"stdout","time":4495.887605109,"data":"13:03:36 tile xong (tổng 4474s)\n"}
+,{"stream_name":"stderr","time":4495.976231366,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":4542.929804253,"data":"13:04:23   toothbrush k=0 bước 100: align=0.0228 pr=0.0081 rho_fit=15.53/√d=16.00 KS_fit=0.299 KS_cal=0.941 erank=9.6 AUROC(-rho)=0.686 (43s)\n"}
+,{"stream_name":"stdout","time":4613.377474468,"data":"13:05:33   toothbrush k=0 bước 300: align=0.0062 pr=0.0007 rho_fit=15.94/√d=16.00 KS_fit=0.140 KS_cal=0.965 erank=9.6 AUROC(-rho)=0.692 (113s)\n"}
+,{"stream_name":"stdout","time":4842.357922041,"data":"13:09:22   toothbrush k=0 bước 1000: align=0.0026 pr=0.0003 rho_fit=15.91/√d=16.00 KS_fit=0.125 KS_cal=0.987 erank=9.4 AUROC(-rho)=0.714 (342s)\n"}
+,{"stream_name":"stdout","time":4842.487833632,"data":"13:09:22 toothbrush xong (tổng 4821s)\n"}
+,{"stream_name":"stderr","time":4842.911532893,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":4920.776754678,"data":"13:10:41   transistor k=0 bước 100: align=0.0473 pr=0.1073 rho_fit=15.81/√d=16.00 KS_fit=0.278 KS_cal=0.999 erank=32.8 AUROC(-rho)=0.620 (64s)\n"}
+,{"stream_name":"stdout","time":5007.763341497,"data":"13:12:08   transistor k=0 bước 300: align=0.0197 pr=0.0188 rho_fit=16.39/√d=16.00 KS_fit=0.258 KS_cal=1.000 erank=35.3 AUROC(-rho)=0.678 (151s)\n"}
+,{"stream_name":"stdout","time":5252.74161193,"data":"13:16:13   transistor k=0 bước 1000: align=0.0099 pr=0.0013 rho_fit=16.90/√d=16.00 KS_fit=0.569 KS_cal=1.000 erank=35.5 AUROC(-rho)=0.743 (395s)\n"}
+,{"stream_name":"stdout","time":5252.88350145,"data":"13:16:13 transistor xong (tổng 5231s)\n"}
+,{"stream_name":"stderr","time":5252.990303295,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":5333.24033058,"data":"13:17:33   wood k=0 bước 100: align=0.0420 pr=0.1036 rho_fit=15.73/√d=16.00 KS_fit=0.215 KS_cal=0.735 erank=36.5 AUROC(-rho)=0.805 (64s)\n"}
+,{"stream_name":"stdout","time":5420.224762569,"data":"13:19:00   wood k=0 bước 300: align=0.0253 pr=0.0715 rho_fit=16.08/√d=16.00 KS_fit=0.208 KS_cal=0.936 erank=41.1 AUROC(-rho)=0.742 (151s)\n"}
+,{"stream_name":"stdout","time":5665.433405175,"data":"13:23:05   wood k=0 bước 1000: align=0.0107 pr=0.0013 rho_fit=16.80/√d=16.00 KS_fit=0.507 KS_cal=0.981 erank=42.1 AUROC(-rho)=0.747 (396s)\n"}
+,{"stream_name":"stdout","time":5665.577091983,"data":"13:23:05 wood xong (tổng 5644s)\n"}
+,{"stream_name":"stderr","time":5665.685283205,"data":"Using cache found in /root/.cache/torch/hub/facebookresearch_dinov2_main\n"}
+,{"stream_name":"stdout","time":5732.821053542,"data":"13:24:13   zipper k=0 bước 100: align=0.1288 pr=0.1278 rho_fit=13.71/√d=16.00 KS_fit=0.657 KS_cal=0.929 erank=32.1 AUROC(-rho)=0.515 (57s)\n"}
+,{"stream_name":"stdout","time":5812.511212343,"data":"13:25:32   zipper k=0 bước 300: align=0.0773 pr=0.0831 rho_fit=15.32/√d=16.00 KS_fit=0.342 KS_cal=0.836 erank=36.8 AUROC(-rho)=0.737 (136s)\n"}
+,{"stream_name":"stdout","time":6049.478762209,"data":"13:29:29   zipper k=0 bước 1000: align=0.0427 pr=0.0271 rho_fit=16.61/√d=16.00 KS_fit=0.372 KS_cal=0.904 erank=40.0 AUROC(-rho)=0.699 (373s)\n"}
+,{"stream_name":"stdout","time":6049.629362644,"data":"13:29:29 zipper xong (tổng 6028s)\n"}
+,{"stream_name":"stdout","time":6049.693556881,"data":"13:29:30 AUROC(-rho) trung bình theo bước:\n"}
+,{"stream_name":"stdout","time":6049.693595815,"data":"step\n"}
+,{"stream_name":"stdout","time":6049.693600444,"data":"100     0.736\n"}
+,{"stream_name":"stdout","time":6049.693603888,"data":"300     0.792\n"}
+,{"stream_name":"stdout","time":6049.693607291,"data":"1000    0.770\n"}
+,{"stream_name":"stdout","time":6049.693610671,"data":"13:29:30 XONG 6028s\n"}
+,{"stream_name":"stderr","time":6056.219011016,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6056.219053848,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6056.465950611,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6056.465996822,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6057.311251918,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6058.458737108,"data":"[NbConvertApp] Writing 504599 bytes to __results__.html\n"}
+]

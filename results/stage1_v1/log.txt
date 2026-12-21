@@ -1,0 +1,65 @@
+08:12:39 device cuda Tesla T4
+08:12:51 root /kaggle/input/datasets/ipythonx/mvtec-ad cats ['bottle', 'cable', 'capsule', 'carpet', 'grid', 'hazelnut', 'leather', 'metal_nut', 'pill', 'screw', 'tile', 'toothbrush', 'transistor', 'wood', 'zipper']
+08:13:31 bottle: train=209 test=83 trích đặc trưng 29s
+08:14:29   bottle pixel: {"P1_wrn": {"pixel_auroc": 0.985, "pro": 0.932}, "P2_dino": {"pixel_auroc": 0.988, "pro": 0.946}, "A_patch_absz": {"pixel_auroc": 0.823, "pro": 0.555}}
+08:21:23 bottle xong sau 502s (tổng 502s)
+08:22:16 cable: train=224 test=150 trích đặc trưng 53s
+08:23:30   cable pixel: {"P1_wrn": {"pixel_auroc": 0.988, "pro": 0.936}, "P2_dino": {"pixel_auroc": 0.965, "pro": 0.893}, "A_patch_absz": {"pixel_auroc": 0.58, "pro": 0.209}}
+08:31:30 cable xong sau 607s (tổng 1109s)
+08:32:19 capsule: train=219 test=132 trích đặc trưng 49s
+08:33:29   capsule pixel: {"P1_wrn": {"pixel_auroc": 0.988, "pro": 0.922}, "P2_dino": {"pixel_auroc": 0.983, "pro": 0.899}, "A_patch_absz": {"pixel_auroc": 0.738, "pro": 0.427}}
+08:41:07 capsule xong sau 577s (tổng 1686s)
+08:42:08 carpet: train=280 test=117 trích đặc trưng 60s
+08:43:46   carpet pixel: {"P1_wrn": {"pixel_auroc": 0.99, "pro": 0.935}, "P2_dino": {"pixel_auroc": 0.991, "pro": 0.944}, "A_patch_absz": {"pixel_auroc": 0.708, "pro": 0.388}}
+08:56:01 carpet xong sau 894s (tổng 2580s)
+08:56:39 grid: train=264 test=78 trích đặc trưng 37s
+08:58:03   grid pixel: {"P1_wrn": {"pixel_auroc": 0.965, "pro": 0.851}, "P2_dino": {"pixel_auroc": 0.985, "pro": 0.94}, "A_patch_absz": {"pixel_auroc": 0.546, "pro": 0.19}}
+09:08:58 grid xong sau 776s (tổng 3356s)
+09:10:14 hazelnut: train=391 test=110 trích đặc trưng 75s
+09:13:07   hazelnut pixel: {"P1_wrn": {"pixel_auroc": 0.987, "pro": 0.93}, "P2_dino": {"pixel_auroc": 0.995, "pro": 0.959}, "A_patch_absz": {"pixel_auroc": 0.5, "pro": 0.118}}
+09:36:48 hazelnut xong sau 1670s (tổng 5027s)
+09:37:39 leather: train=245 test=124 trích đặc trưng 51s
+09:39:00   leather pixel: {"P1_wrn": {"pixel_auroc": 0.991, "pro": 0.964}, "P2_dino": {"pixel_auroc": 0.985, "pro": 0.94}, "A_patch_absz": {"pixel_auroc": 0.492, "pro": 0.166}}
+09:48:32 leather xong sau 703s (tổng 5730s)
+09:49:05 metal_nut: train=220 test=115 trích đặc trưng 33s
+09:50:13   metal_nut pixel: {"P1_wrn": {"pixel_auroc": 0.989, "pro": 0.93}, "P2_dino": {"pixel_auroc": 0.973, "pro": 0.937}, "A_patch_absz": {"pixel_auroc": 0.628, "pro": 0.351}}
+09:57:56 metal_nut xong sau 564s (tổng 6295s)
+09:58:42 pill: train=267 test=167 trích đặc trưng 45s
+10:00:23   pill pixel: {"P1_wrn": {"pixel_auroc": 0.981, "pro": 0.931}, "P2_dino": {"pixel_auroc": 0.975, "pro": 0.951}, "A_patch_absz": {"pixel_auroc": 0.531, "pro": 0.55}}
+10:11:43 pill xong sau 826s (tổng 7122s)
+10:12:33 screw: train=320 test=160 trích đặc trưng 50s
+10:14:42   screw pixel: {"P1_wrn": {"pixel_auroc": 0.984, "pro": 0.916}, "P2_dino": {"pixel_auroc": 0.875, "pro": 0.7}, "A_patch_absz": {"pixel_auroc": 0.761, "pro": 0.505}}
+10:30:42 screw xong sau 1138s (tổng 8260s)
+10:31:23 tile: train=230 test=117 trích đặc trưng 41s
+10:32:36   tile pixel: {"P1_wrn": {"pixel_auroc": 0.956, "pro": 0.833}, "P2_dino": {"pixel_auroc": 0.957, "pro": 0.866}, "A_patch_absz": {"pixel_auroc": 0.7, "pro": 0.461}}
+10:41:02 tile xong sau 620s (tổng 8881s)
+10:41:16 toothbrush: train=60 test=42 trích đặc trưng 13s
+10:41:26   toothbrush pixel: {"P1_wrn": {"pixel_auroc": 0.988, "pro": 0.878}, "P2_dino": {"pixel_auroc": 0.987, "pro": 0.889}, "A_patch_absz": {"pixel_auroc": 0.817, "pro": 0.384}}
+10:42:02 toothbrush xong sau 59s (tổng 8940s)
+10:42:47 transistor: train=213 test=100 trích đặc trưng 44s
+10:43:48   transistor pixel: {"P1_wrn": {"pixel_auroc": 0.981, "pro": 0.949}, "P2_dino": {"pixel_auroc": 0.946, "pro": 0.736}, "A_patch_absz": {"pixel_auroc": 0.757, "pro": 0.445}}
+10:51:04 transistor xong sau 541s (tổng 9483s)
+10:51:52 wood: train=247 test=79 trích đặc trưng 47s
+10:53:08   wood pixel: {"P1_wrn": {"pixel_auroc": 0.934, "pro": 0.844}, "P2_dino": {"pixel_auroc": 0.945, "pro": 0.907}, "A_patch_absz": {"pixel_auroc": 0.742, "pro": 0.522}}
+11:02:43 wood xong sau 698s (tổng 10182s)
+11:03:22 zipper: train=240 test=151 trích đặc trưng 38s
+11:04:45   zipper pixel: {"P1_wrn": {"pixel_auroc": 0.983, "pro": 0.936}, "P2_dino": {"pixel_auroc": 0.916, "pro": 0.801}, "A_patch_absz": {"pixel_auroc": 0.799, "pro": 0.606}}
+11:14:00 zipper xong sau 676s (tổng 10859s)
+11:14:33 XONG. tổng 10892s
+11:14:33 AUROC ảnh trung bình 15 category:
+11:14:33   A_cls11_neg            all=0.664 texture=0.800 object=0.596 | α=5%: FPR_hold=0.042 FPR_test=0.074 TPR=0.273
+11:14:33   A_cls11_pos            all=0.336 texture=0.200 object=0.404 | α=5%: FPR_hold=0.041 FPR_test=0.024 TPR=0.043
+11:14:33   A_cls11_abs            all=0.665 texture=0.766 object=0.614 | α=5%: FPR_hold=0.040 FPR_test=0.049 TPR=0.232
+11:14:33   A_clscat_neg           all=0.751 texture=0.891 object=0.680 | α=5%: FPR_hold=0.044 FPR_test=0.061 TPR=0.376
+11:14:33   A_clscat_pos           all=0.249 texture=0.109 object=0.320 | α=5%: FPR_hold=0.034 FPR_test=0.030 TPR=0.022
+11:14:33   A_clscat_abs           all=0.720 texture=0.842 object=0.659 | α=5%: FPR_hold=0.040 FPR_test=0.054 TPR=0.334
+11:14:33   A_clspost_neg          all=0.634 texture=0.654 object=0.623 | α=5%: FPR_hold=0.042 FPR_test=0.060 TPR=0.231
+11:14:33   A_clspost_pos          all=0.366 texture=0.346 object=0.377 | α=5%: FPR_hold=0.037 FPR_test=0.045 TPR=0.059
+11:14:33   A_clspost_abs          all=0.626 texture=0.605 object=0.637 | α=5%: FPR_hold=0.041 FPR_test=0.064 TPR=0.239
+11:14:33   A_patch_maxabsz        all=0.683 texture=0.661 object=0.694 | α=5%: FPR_hold=0.044 FPR_test=0.053 TPR=0.217
+11:14:33   A_patch_maxlowz        all=0.710 texture=0.733 object=0.698 | α=5%: FPR_hold=0.037 FPR_test=0.051 TPR=0.263
+11:14:33   A_patch_maxhighz       all=0.626 texture=0.553 object=0.662 | α=5%: FPR_hold=0.044 FPR_test=0.058 TPR=0.172
+11:14:33   P1_wrn_max             all=0.980 texture=0.993 object=0.974 | α=5%: FPR_hold=0.042 FPR_test=0.092 TPR=0.870
+11:14:33   P1_wrn_top1            all=0.981 texture=0.991 object=0.976 | α=5%: FPR_hold=0.042 FPR_test=0.108 TPR=0.872
+11:14:33   P2_dino_max            all=0.963 texture=0.995 object=0.946 | α=5%: FPR_hold=0.043 FPR_test=0.070 TPR=0.825
+11:14:33   P2_dino_top1           all=0.970 texture=0.996 object=0.957 | α=5%: FPR_hold=0.042 FPR_test=0.073 TPR=0.846

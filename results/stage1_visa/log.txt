@@ -1,0 +1,80 @@
+17:16:10 device cuda Tesla T4
+17:16:15 root /kaggle/input/datasets/ess1004/visa-anomaly-detection cats ['candle', 'capsules', 'cashew', 'chewinggum', 'fryum', 'macaroni1', 'macaroni2', 'pcb1', 'pcb2', 'pcb3', 'pcb4', 'pipe_fryum'] args {'data': '/kaggle/input', 'out': '/kaggle/working/stage1_visa', 'K': 10, 'seed': 0, 'bs': 32, 'coreset': 1.0, 'cats': 'all', 'mock': False, 'dataset': 'visa'}
+17:18:26 candle: train=900 test=200 trích đặc trưng 122s
+17:19:23   candle split 0 xong (179s)
+17:19:54   candle pixel: {"P1_wrn": {"pixel_auroc": 0.991, "pro": 0.958}, "P2_dino": {"pixel_auroc": 0.984, "pro": 0.939}, "A_patch_absz": {"pixel_auroc": 0.87, "pro": 0.67}}
+17:28:14   candle split 9 xong (709s)
+17:28:14 candle xong sau 709s (tổng 709s)
+17:29:30 capsules: train=542 test=160 trích đặc trưng 76s
+17:29:55   capsules split 0 xong (101s)
+17:30:19   capsules pixel: {"P1_wrn": {"pixel_auroc": 0.936, "pro": 0.589}, "P2_dino": {"pixel_auroc": 0.978, "pro": 0.78}, "A_patch_absz": {"pixel_auroc": 0.686, "pro": 0.416}}
+17:33:43   capsules split 9 xong (329s)
+17:33:43 capsules xong sau 330s (tổng 1039s)
+17:34:49 cashew: train=450 test=150 trích đặc trưng 65s
+17:35:06   cashew split 0 xong (83s)
+17:35:29   cashew pixel: {"P1_wrn": {"pixel_auroc": 0.993, "pro": 0.923}, "P2_dino": {"pixel_auroc": 0.992, "pro": 0.851}, "A_patch_absz": {"pixel_auroc": 0.764, "pro": 0.343}}
+17:37:55   cashew split 9 xong (251s)
+17:37:55 cashew xong sau 251s (tổng 1290s)
+17:38:59 chewinggum: train=453 test=150 trích đặc trưng 64s
+17:39:17   chewinggum split 0 xong (81s)
+17:39:41   chewinggum pixel: {"P1_wrn": {"pixel_auroc": 0.983, "pro": 0.825}, "P2_dino": {"pixel_auroc": 0.983, "pro": 0.832}, "A_patch_absz": {"pixel_auroc": 0.888, "pro": 0.568}}
+17:42:08   chewinggum split 9 xong (252s)
+17:42:08 chewinggum xong sau 252s (tổng 1543s)
+17:43:08 fryum: train=450 test=150 trích đặc trưng 60s
+17:43:25   fryum split 0 xong (77s)
+17:43:48   fryum pixel: {"P1_wrn": {"pixel_auroc": 0.966, "pro": 0.808}, "P2_dino": {"pixel_auroc": 0.928, "pro": 0.614}, "A_patch_absz": {"pixel_auroc": 0.695, "pro": 0.33}}
+17:46:14   fryum split 9 xong (246s)
+17:46:14 fryum xong sau 246s (tổng 1790s)
+17:48:08 macaroni1: train=900 test=200 trích đặc trưng 113s
+17:49:04   macaroni1 split 0 xong (169s)
+17:49:33   macaroni1 pixel: {"P1_wrn": {"pixel_auroc": 0.964, "pro": 0.832}, "P2_dino": {"pixel_auroc": 0.748, "pro": 0.435}, "A_patch_absz": {"pixel_auroc": 0.554, "pro": 0.195}}
+17:57:52   macaroni1 split 9 xong (698s)
+17:57:53 macaroni1 xong sau 698s (tổng 2488s)
+17:59:45 macaroni2: train=900 test=200 trích đặc trưng 111s
+18:00:40   macaroni2 split 0 xong (167s)
+18:01:10   macaroni2 pixel: {"P1_wrn": {"pixel_auroc": 0.941, "pro": 0.759}, "P2_dino": {"pixel_auroc": 0.934, "pro": 0.67}, "A_patch_absz": {"pixel_auroc": 0.634, "pro": 0.202}}
+18:09:28   macaroni2 split 9 xong (695s)
+18:09:28 macaroni2 xong sau 695s (tổng 3184s)
+18:11:27 pcb1: train=904 test=200 trích đặc trưng 117s
+18:12:23   pcb1 split 0 xong (174s)
+18:12:54   pcb1 pixel: {"P1_wrn": {"pixel_auroc": 0.996, "pro": 0.9}, "P2_dino": {"pixel_auroc": 0.987, "pro": 0.707}, "A_patch_absz": {"pixel_auroc": 0.606, "pro": 0.341}}
+18:21:18   pcb1 split 9 xong (708s)
+18:21:18 pcb1 xong sau 709s (tổng 3894s)
+18:23:13 pcb2: train=901 test=200 trích đặc trưng 113s
+18:24:09   pcb2 split 0 xong (170s)
+18:24:39   pcb2 pixel: {"P1_wrn": {"pixel_auroc": 0.982, "pro": 0.855}, "P2_dino": {"pixel_auroc": 0.925, "pro": 0.608}, "A_patch_absz": {"pixel_auroc": 0.701, "pro": 0.308}}
+18:33:00   pcb2 split 9 xong (701s)
+18:33:00 pcb2 xong sau 701s (tổng 4596s)
+18:34:47 pcb3: train=905 test=201 trích đặc trưng 105s
+18:35:43   pcb3 split 0 xong (162s)
+18:36:13   pcb3 pixel: {"P1_wrn": {"pixel_auroc": 0.981, "pro": 0.807}, "P2_dino": {"pixel_auroc": 0.946, "pro": 0.569}, "A_patch_absz": {"pixel_auroc": 0.747, "pro": 0.307}}
+18:44:41   pcb3 split 9 xong (699s)
+18:44:41 pcb3 xong sau 699s (tổng 5296s)
+18:46:33 pcb4: train=904 test=201 trích đặc trưng 110s
+18:47:29   pcb4 split 0 xong (167s)
+18:47:59   pcb4 pixel: {"P1_wrn": {"pixel_auroc": 0.983, "pro": 0.867}, "P2_dino": {"pixel_auroc": 0.965, "pro": 0.724}, "A_patch_absz": {"pixel_auroc": 0.656, "pro": 0.279}}
+18:56:25   pcb4 split 9 xong (702s)
+18:56:25 pcb4 xong sau 702s (tổng 6000s)
+18:57:24 pipe_fryum: train=450 test=150 trích đặc trưng 57s
+18:57:41   pipe_fryum split 0 xong (75s)
+18:58:04   pipe_fryum pixel: {"P1_wrn": {"pixel_auroc": 0.995, "pro": 0.927}, "P2_dino": {"pixel_auroc": 0.992, "pro": 0.938}, "A_patch_absz": {"pixel_auroc": 0.698, "pro": 0.654}}
+19:00:29   pipe_fryum split 9 xong (243s)
+19:00:29 pipe_fryum xong sau 243s (tổng 6245s)
+19:00:47 XONG. tổng 6262s
+19:00:47 AUROC ảnh trung bình 15 category:
+19:00:47   A_cls11_neg            all=0.543 texture=nan object=0.543 | α=5%: FPR_hold=0.047 FPR_test=0.037 TPR=0.092
+19:00:47   A_cls11_pos            all=0.457 texture=nan object=0.457 | α=5%: FPR_hold=0.048 FPR_test=0.046 TPR=0.048
+19:00:47   A_cls11_abs            all=0.568 texture=nan object=0.568 | α=5%: FPR_hold=0.046 FPR_test=0.047 TPR=0.094
+19:00:47   A_clscat_neg           all=0.615 texture=nan object=0.615 | α=5%: FPR_hold=0.047 FPR_test=0.040 TPR=0.146
+19:00:47   A_clscat_pos           all=0.385 texture=nan object=0.385 | α=5%: FPR_hold=0.048 FPR_test=0.047 TPR=0.036
+19:00:47   A_clscat_abs           all=0.608 texture=nan object=0.608 | α=5%: FPR_hold=0.047 FPR_test=0.047 TPR=0.134
+19:00:47   A_clspost_neg          all=0.532 texture=nan object=0.532 | α=5%: FPR_hold=0.046 FPR_test=0.041 TPR=0.096
+19:00:47   A_clspost_pos          all=0.468 texture=nan object=0.468 | α=5%: FPR_hold=0.049 FPR_test=0.046 TPR=0.066
+19:00:47   A_clspost_abs          all=0.530 texture=nan object=0.530 | α=5%: FPR_hold=0.047 FPR_test=0.045 TPR=0.104
+19:00:47   A_patch_maxabsz        all=0.665 texture=nan object=0.665 | α=5%: FPR_hold=0.047 FPR_test=0.045 TPR=0.175
+19:00:47   A_patch_maxlowz        all=0.638 texture=nan object=0.638 | α=5%: FPR_hold=0.046 FPR_test=0.049 TPR=0.186
+19:00:47   A_patch_maxhighz       all=0.627 texture=nan object=0.627 | α=5%: FPR_hold=0.047 FPR_test=0.047 TPR=0.154
+19:00:47   P1_wrn_max             all=0.894 texture=nan object=0.894 | α=5%: FPR_hold=0.045 FPR_test=0.044 TPR=0.664
+19:00:47   P1_wrn_top1            all=0.893 texture=nan object=0.893 | α=5%: FPR_hold=0.045 FPR_test=0.044 TPR=0.657
+19:00:47   P2_dino_max            all=0.896 texture=nan object=0.896 | α=5%: FPR_hold=0.053 FPR_test=0.056 TPR=0.660
+19:00:47   P2_dino_top1           all=0.895 texture=nan object=0.895 | α=5%: FPR_hold=0.047 FPR_test=0.048 TPR=0.633

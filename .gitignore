@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+# Bản dump API Kaggle thô (có URL tải có chữ ký); log đã có trong log.txt
+results/*/output.json
