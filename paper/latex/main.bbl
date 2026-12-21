@@ -1,0 +1,93 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{balestriero2025lejepa}
+Balestriero, R., LeCun, Y.: {LeJEPA}: Provable and scalable self-supervised
+  learning without the heuristics. arXiv preprint arXiv:2511.08544  (2025)
+
+\bibitem{bates2023testing}
+Bates, S., Cand{\`e}s, E., Lei, L., Romano, Y., Sesia, M.: Testing for outliers
+  with conformal p-values. Annals of Statistics  \textbf{51}(1),  149--178
+  (2023)
+
+\bibitem{bergmann2021ijcv}
+Bergmann, P., Batzner, K., Fauser, M., Sattlegger, D., Steger, C.: The {MVTec}
+  anomaly detection dataset: A comprehensive real-world dataset for
+  unsupervised anomaly detection. International Journal of Computer Vision
+  \textbf{129},  1038--1059 (2021)
+
+\bibitem{bergmann2019cvpr}
+Bergmann, P., Fauser, M., Sattlegger, D., Steger, C.: {MVTec AD} -- a
+  comprehensive real-world dataset for unsupervised anomaly detection. In:
+  Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR). pp. 9592--9600 (2019)
+
+\bibitem{choi2026anchored}
+Choi, J.: Adapt to the light, not to the defects: Anchored threshold
+  recalibration for visual anomaly detection. arXiv preprint arXiv:2612.09701
+  (2026)
+
+\bibitem{das2026polarreg}
+Das, R., Chaudhari, P.: {LeJEPA} features are not isotropic, and should not be.
+  arXiv preprint arXiv:2611.31216  (2026)
+
+\bibitem{deng2026falsealarm}
+Deng, J.: Distribution-free false-alarm calibration and chance-corrected
+  spatial evaluation for industrial anomaly detection. arXiv preprint
+  arXiv:2608.15090  (2026)
+
+\bibitem{heckler2026mvtecad2}
+Heckler-Kram, L., Neudeck, J.H., Scheler, U., K{\"o}nig, R., Steger, C.: The
+  {MVTec AD 2} dataset: Advanced scenarios for unsupervised anomaly detection.
+  International Journal of Computer Vision  \textbf{134}, ~175 (2026)
+
+\bibitem{jezek2021mpdd}
+Jezek, S., Jonak, M., Burget, R., Dvorak, P., Skotak, M.: Deep learning-based
+  defect detection of metal parts: Evaluating current methods in complex
+  conditions. In: Proceedings of the 13th International Congress on Ultra
+  Modern Telecommunications and Control Systems and Workshops (ICUMT). pp.
+  66--71 (2021). \doi{10.1109/ICUMT54235.2021.9631567}
+
+\bibitem{laxhammar2015inductive}
+Laxhammar, R., Falkman, G.: Inductive conformal anomaly detection for
+  sequential detection of anomalous sub-trajectories. Annals of Mathematics and
+  Artificial Intelligence  \textbf{74}(1--2),  67--94 (2015)
+
+\bibitem{nouri2026shiftbench}
+Nouri, F., Talemi, N.A., Afghah, F., Camp, J., Kashiani, H.: {ShiftBench}: A
+  robustness benchmark for industrial visual anomaly detection under
+  distribution shift. arXiv preprint arXiv:2612.00491  (2026)
+
+\bibitem{roth2022patchcore}
+Roth, K., Pemula, L., Zepeda, J., Sch{\"o}lkopf, B., Brox, T., Gehler, P.:
+  Towards total recall in industrial anomaly detection. In: Proceedings of the
+  IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp.
+  14318--14328 (2022)
+
+\bibitem{thai2026howmany}
+Thai, G.H., Nguyen, T.A.: How many categories are enough? distribution-free
+  certification limits for few-shot anomaly thresholds. arXiv preprint
+  arXiv:2610.00236  (2026)
+
+\bibitem{tibshirani2019covariate}
+Tibshirani, R.J., Foygel~Barber, R., Cand{\`e}s, E., Ramdas, A.: Conformal
+  prediction under covariate shift. In: Advances in Neural Information
+  Processing Systems (NeurIPS). vol.~32 (2019)
+
+\bibitem{vovk2012conditional}
+Vovk, V.: Conditional validity of inductive conformal predictors. In:
+  Proceedings of the Asian Conference on Machine Learning (ACML). PMLR,
+  vol.~25, pp. 475--490 (2012)
+
+\bibitem{vovk2005algorithmic}
+Vovk, V., Gammerman, A., Shafer, G.: Algorithmic Learning in a Random World.
+  Springer, New York (2005)
+
+\bibitem{zou2022spot}
+Zou, Y., Jeong, J., Pemula, L., Zhang, D., Dabeer, O.: {SPot}-the-difference
+  self-supervised pre-training for anomaly detection and segmentation. In:
+  Computer Vision -- ECCV 2022. LNCS, Springer (2022)
+
+\end{thebibliography}

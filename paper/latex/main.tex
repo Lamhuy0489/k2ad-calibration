@@ -1,0 +1,182 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\pone}{P1}
+\newcommand{\ptwo}{P2}
+
+\begin{document}
+
+\title{Calibrated on Train, Inflated on Test:\\
+Non-Exchangeable Normals in Industrial Anomaly Detection Benchmarks}
+\titlerunning{Non-Exchangeable Normals in Industrial AD Benchmarks}
+
+% Placeholder author block: replace before submission (or keep anonymous for double-blind review).
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous}
+\institute{Anonymous Institution}
+
+\maketitle
+
+\begin{abstract}
+Industrial anomaly detectors are ranked by threshold-free AUROC, but a production line needs a threshold with a controlled false-alarm rate. The standard tool, split-conformal calibration on held-out normal images, is valid only if calibration and deployment normals are exchangeable. We test this assumption on the clean official splits of MVTec AD (15 categories), VisA (12) and MPDD (6), using 10 random splits of the training normals and three detectors: PatchCore with WideResNet-50 or DINOv2 features, and the class-token norm of DINOv2. On held-out training normals, conformal thresholds are valid (FPR 0.093--0.103 at $\alpha=0.10$). On MVTec AD's official test normals, the same thresholds give FPR up to 0.195 ($p=0.013$ for PatchCore-WRN50), and up to 0.70 in single categories; on VisA they remain valid (0.087--0.099, $p\ge0.48$); MPDD is intermediate, with a smaller excess concentrated in two of six categories. A logistic classifier on 15 simple photometric statistics separates test from training normals in 12 of 15 MVTec AD categories, 3 of 6 MPDD categories and none of VisA's, which locates the shift in image acquisition rather than in the models. Applying the few-shot rule of a recent study to our clean scores reproduces most of the MVTec-vs-VisA gap that study reported under synthetic corruption. Recalibrating on 6--30 deployment-condition normals restores validity; pooling them with training normals does not. As a secondary result, the $\chi_d$ null of the JEPA regularizer PolarReg fails after small-data fine-tuning, flagging 93--95\% of held-out normals at nominal $\alpha=0.05$--$0.10$.
+\keywords{Anomaly detection \and Conformal prediction \and False-alarm rate \and Distribution shift \and Benchmarks}
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+Image-level AUROC of memory-bank methods such as PatchCore~\cite{roth2022patchcore} exceeds 0.97 on MVTec AD~\cite{bergmann2019cvpr,bergmann2021ijcv}. AUROC, however, is invariant to monotone transformations of the score and says nothing about the operating point. A production line needs a threshold that rejects at most a fraction $\alpha$ of good parts.
+
+Two routes lead to such a threshold. A \emph{theoretical null} specifies the distribution of normal scores in advance; PolarReg~\cite{das2026polarreg}, for example, trains embedding norms toward a $\chi_d$ law and tests its lower tail ``without calibration data''. An \emph{empirical null} uses scores of held-out normal images, turned into p-values by split-conformal inference~\cite{vovk2005algorithmic,bates2023testing}. The empirical route is guaranteed only when calibration and deployment normals are exchangeable.
+
+Recent work shows that false-alarm control breaks under synthetic corruption and illumination change~\cite{thai2026howmany,choi2026anchored,heckler2026mvtecad2}. Thai and Nguyen~\cite{thai2026howmany} further observe that MVTec AD is anti-conservative under every corruption they apply, while VisA is conservative, and leave the reason open. No study has asked whether the \emph{clean} official test normals of these benchmarks are exchangeable with their training normals. This is the default assumption of any protocol that calibrates on training normals and evaluates on test normals, or pools the two.
+
+\noindent\textbf{Contributions.}
+\begin{enumerate}
+\item A paired protocol that measures FPR at fixed $\alpha$ on held-out training normals (a same-distribution control) and on official test normals, over 10 splits and three detectors.
+\item Evidence that MVTec AD's clean test normals are not exchangeable with its training normals, while VisA's are. Simple image statistics separate the two in 12 of 15 MVTec AD categories and none of VisA's. This offers a candidate explanation for the dataset contrast of~\cite{thai2026howmany}, which we support with a simulation of their rule.
+\item A label-free score-shift diagnostic that predicts per-category FPR inflation, and a confirmation that recalibrating on a few deployment normals restores validity.
+\item Negative evidence that a regularizer-induced $\chi_d$ null transfers to small-data fine-tuning.
+\end{enumerate}
+
+%=====================================================================
+\section{Related Work}
+
+\noindent\textbf{Conformal anomaly detection.} Split-conformal p-values control the marginal FPR under exchangeability~\cite{vovk2005algorithmic,laxhammar2015inductive,bates2023testing}. Conditional on the calibration set, the FPR follows a Beta law~\cite{vovk2012conditional}. Under covariate shift, validity can be restored by likelihood-ratio weighting~\cite{tibshirani2019covariate}.
+
+\noindent\textbf{False-alarm calibration in industrial AD.} Bergmann et al.~\cite{bergmann2021ijcv} select thresholds on anomaly-free validation images and caution that validation and test FPR may differ. Deng~\cite{deng2026falsealarm} derives tolerance-limit sample sizes: 150 normals certify only FAR $\ge1.98\%$ at 95\% confidence. Thai and Nguyen~\cite{thai2026howmany} show that few-shot target-only calibration is resolution-limited and fragile under synthetic corruption, and bound the number of categories needed for certification. Choi~\cite{choi2026anchored} recalibrates thresholds online from unlabeled score streams; the no-change conditions there already exceed nominal FPR on M2AD (8.7\% at 5\%) and AeBAD-S (13.3\%), an offset that is not analysed. MVTec AD~2~\cite{heckler2026mvtecad2} and ShiftBench~\cite{nouri2026shiftbench} introduce illumination and synthetic shifts \emph{by design}. Our study differs in measuring the clean official splits against a same-distribution control.
+
+\noindent\textbf{JEPA regularizers.} LeJEPA~\cite{balestriero2025lejepa} regularizes embeddings toward an isotropic Gaussian. PolarReg~\cite{das2026polarreg} instead matches the norm to $\chi_d$ and the directions to a uniform law, and reports calibration-free OOD detection at ImageNet scale.
+
+%=====================================================================
+\section{Setup}
+
+\noindent\textbf{Data.} MVTec AD (15 categories), VisA (12 categories, official 1-class split~\cite{zou2022spot}) and MPDD (6 categories~\cite{jezek2021mpdd}). Images are resized to $224\times224$ without cropping. For each category, train/good is split 10 times at random into \emph{fit} (60\%), \emph{calib} (20\%) and \emph{hold} (20\%). Calib sizes are 12--78 (MVTec AD), 90--181 (VisA) and 11--58 (MPDD). Test/good has 12--60, 50--101 and 26--32 images per category, respectively.
+
+\noindent\textbf{Detectors.} \pone{} is PatchCore with WideResNet-50 layer2+3 features (10\% coreset on MVTec AD, full bank on VisA and MPDD) and maximum patch nearest-neighbour distance. \ptwo{} applies the same scoring to DINOv2 ViT-S/14 patch tokens with cosine distance. A is the negative norm of the concatenated class tokens of DINOv2 blocks 10 and 11. Banks are built on fit. Image AUROC (\pone/\ptwo/A) is 0.978/0.970/0.751 on MVTec AD, 0.894/0.895/0.615 on VisA and 0.875/0.914/0.514 on MPDD. Zou et al.~\cite{zou2022spot} report 0.924 for PatchCore on VisA; our lower value is likely due to squashing wide images to 224\,px.
+
+\noindent\textbf{Thresholds and tests.} The conformal p-value is $p=(1+\#\{s_{\mathrm{cal}}\ge s\})/(n_{\mathrm{cal}}+1)$; an image is flagged if $p\le\alpha$. The smallest attainable $\alpha$ is $1/(n_{\mathrm{cal}}+1)$, so $\alpha=0.01$ is unattainable in every MVTec AD category; we report $\alpha\in\{0.05,0.10\}$. Paired tests are one-sided Wilcoxon signed-rank on per-category means over splits; the splits share one test set and are not independent replicates.
+
+%=====================================================================
+\section{Results}
+
+\subsection{Valid on Held-Out Normals, Inflated on MVTec AD Test Normals}
+
+\begin{table}[t]
+\centering
+\caption{Conformal FPR at $\alpha=0.10$ (mean over categories and splits). $\Delta$ = test $-$ hold; $p$: one-sided Wilcoxon over categories; shift: AUROC(calib vs test/good) using the detector's own score.}
+\label{tab:main}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l ccccc ccccc}
+\toprule
+ & \multicolumn{5}{c}{MVTec AD} & \multicolumn{5}{c}{VisA}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Detector & hold & test & $\Delta$ & $p$ & shift & hold & test & $\Delta$ & $p$ & shift\\
+\midrule
+\pone{} (WRN50) & 0.093 & \textbf{0.195} & $+$0.102 & 0.013 & 0.58 & 0.098 & 0.098 & $-$0.001 & 0.48 & 0.52\\
+\ptwo{} (DINOv2) & 0.095 & \textbf{0.157} & $+$0.061 & 0.037 & 0.61 & 0.103 & 0.099 & $-$0.004 & 0.69 & 0.52\\
+A (CLS norm) & 0.094 & 0.119 & $+$0.025 & 0.42 & 0.51 & 0.102 & 0.087 & $-$0.016 & 0.88 & 0.49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_mvtec_vs_visa.png}
+\caption{Per-category FPR at $\alpha=0.10$: held-out training normals (x-axis) vs official test normals (y-axis), one point per category, for MVTec AD (blue), VisA (orange) and MPDD (green); same pipeline and splits. Points above the diagonal indicate inflated false alarms on test normals.}
+\label{fig:main}
+\end{figure}
+
+On held-out training normals the thresholds are valid on both MVTec AD and VisA (Table~\ref{tab:main}). The finite-sample check agrees: for 98\% (MVTec AD) and 100\% (VisA) of attainable (detector, category, $\alpha$) cells, the mean hold FPR lies within the 90\% interval of the conformal Beta law. On MVTec AD's test normals the same thresholds over-reject for both PatchCore variants. The excess concentrates in a few categories (Fig.~\ref{fig:main}): leather (0.70, \pone), wood (0.36--0.54 for all detectors), carpet (0.31, \pone), grid (0.36, \ptwo) and toothbrush (0.26--0.28). No VisA cell exceeds 0.17.
+
+The calib-vs-test shift AUROC is 0.50--0.51 for the calib-vs-hold control and predicts per-category inflation on MVTec AD (Spearman 0.82, 0.67, 0.85 for \pone, \ptwo, A). It requires only unlabeled deployment normals and can serve as a start-up check.
+
+\noindent\textbf{MPDD.} With the same pipeline, FPR at $\alpha=0.10$ rises from 0.074 (hold) to 0.124 on test normals for \pone{} (4/6 categories up, $p=0.22$) and from 0.068 to 0.100 for \ptwo{} (4/6, $p=0.078$); A is unchanged (0.082 vs 0.084). Shift AUROC is 0.575 (\pone) and 0.560 (\ptwo), against 0.50--0.51 for hold. The excess concentrates in \emph{tubes} (\pone: 0.33, shift AUROC 0.85) and, for \ptwo, \emph{metal\_plate} (0.16). With six categories the smallest attainable one-sided Wilcoxon $p$ is $1/64$, so MPDD cannot settle the question on its own; it sits between MVTec AD and VisA. MPDD was collected under ``complex conditions'' with varying part position and orientation~\cite{jezek2021mpdd}; whether this variation differs between its train and test splits by design is not stated in the dataset's documentation.
+% [CHECK] Read Jezek et al. 2021 (IEEE) to see whether the test split was acquired differently on purpose.
+
+\subsection{The Shift Is Visible in Image Statistics}
+
+We computed 15 model-free statistics per normal image: luminance mean, standard deviation and 1st/99th percentiles; mean R, G, B; saturation; Laplacian sharpness; median-filter noise; gradient magnitude and centroid; and border luminance. Image size and colour mode are identical between train and test in every category. A logistic classifier, cross-validated $5\times5$ and compared with 50 label permutations, separates test/good from train/good in \textbf{12 of 15 MVTec AD categories} ($p\le0.02$; median AUROC 0.87; carpet, leather and screw $\approx1.00$), in \textbf{3 of 6 MPDD categories} (metal\_plate 0.96, tubes 0.90, bracket\_black 0.68) and in \textbf{0 of 12 VisA categories} (median 0.51). After Benjamini--Hochberg correction, 52\% of MVTec AD (category, statistic) pairs differ, against 0\% for VisA.
+
+The differences are global photometric shifts: leather test normals are more saturated ($+3.2$ training IQR); carpet, hazelnut and metal\_nut have brighter dark regions and backgrounds ($+1.7$ to $+2.7$ IQR); and screw is darker ($-1.5$ IQR). On MPDD, \emph{tubes} test normals are shifted in position (gradient centroid $-1.2$ IQR), the category where \pone's FPR is most inflated; this agrees with the remark in~\cite{choi2026anchored} that MPDD test scores sit above calibration scores. The MVTec AD paper states that illumination was ``altered intentionally to increase variability'' for some object classes~\cite[Sect.~3]{bergmann2019cvpr}, without naming them. Deliberate variation applied to the whole pool should affect train and test alike, and the strongest separation here is in texture categories, so this statement does not explain our finding. VisA's 1-class protocol assigns 90\%/10\% of a single pool of normals to train and test~\cite{zou2022spot}.
+
+Image-level separability does not predict which MVTec AD categories inflate FPR (Spearman $-0.15$ to $0.19$, n.s.): screw is perfectly separable yet not among the worst cases. The photometric shift is nearly universal on MVTec AD; whether it inflates FPR depends on how sensitive a detector's features are to it.
+
+\noindent\textbf{Link to synthetic-corruption results.} We applied the few-shot rule of~\cite{thai2026howmany} to our clean scores: $k\in\{4,8\}$ support images drawn from calib (200 draws per split) and a flag when $(1+\#\{\text{support}\ge s\})/(k+1)\le0.20$. The expected FPR under exchangeability is 0.200 and 0.111.
+
+\begin{table}[t]
+\centering
+\caption{FPR of the few-shot rank rule on clean images ($k=4$ / $k=8$).}
+\label{tab:loio}
+\begin{tabular}{lcccc}
+\toprule
+ & MVTec AD hold & MVTec AD test & VisA hold & VisA test\\
+\midrule
+\pone & 0.205 / 0.115 & \textbf{0.305 / 0.209} & 0.201 / 0.111 & 0.212 / 0.115\\
+\ptwo & 0.211 / 0.118 & \textbf{0.303 / 0.188} & 0.204 / 0.115 & 0.211 / 0.117\\
+A     & 0.206 / 0.116 & 0.219 / 0.133 & 0.198 / 0.111 & 0.183 / 0.098\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On MPDD the same rule gives 0.258/0.157 (\pone) and 0.235/0.137 (\ptwo) on test normals against 0.19/0.10 on hold, again between the two other datasets. Clean images alone produce an MVTec--VisA gap of 0.07--0.09 for PatchCore (Table~\ref{tab:loio}; $p\le0.011$ for test $>$ hold on MVTec AD), compared with 0.11--0.14 reported under corruption. The clean shift plausibly accounts for much of that contrast. This is not a reproduction: our scorers and their PCA-residual scorer differ, and clean VisA FPR is not reported in~\cite{thai2026howmany}.
+
+\subsection{Recalibration on Deployment Normals}
+
+We split MVTec AD test/good into two random halves, R (6--30 images) and E, 200 times per category, and measured FPR on E at $\alpha=0.10$ (Table~\ref{tab:recal}).
+
+\begin{table}[t]
+\centering
+\caption{FPR on E at $\alpha=0.10$ by calibration set (MVTec AD; B is the PolarReg detector of Sect.~\ref{sec:polarreg}).}
+\label{tab:recal}
+\begin{tabular}{lcccc}
+\toprule
+Calibration set & \pone & \ptwo & A & B\\
+\midrule
+train/good             & 0.212 & 0.154 & 0.104 & 0.173\\
+train/good $\cup$ R    & 0.146 & 0.143 & 0.106 & 0.143\\
+R only                 & \textbf{0.082} & \textbf{0.083} & \textbf{0.083} & \textbf{0.081}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Calibrating on deployment-condition normals restores validity; pooling them with the larger training set dilutes them and does not. The cost is resolution: $\alpha=0.05$ is attainable in only 27\% of categories with $|R|$ calibration images, and \pone's TPR at $\alpha=0.10$ falls from 0.968 to 0.903. On VisA, recalibration changes nothing (0.085--0.109 vs 0.090--0.092), as expected for exchangeable data.
+
+\subsection{A Theoretical Null That Does Not Transfer}
+\label{sec:polarreg}
+
+We fine-tuned DINOv2 ViT-S/14 (last four blocks) with PolarReg ($\eta_\rho=3$, $\eta_{\hat u}=2$; our reimplementation, as no code is public) on the fit split of each MVTec AD category, for 300 steps chosen on a pilot split and fixed for two confirmatory splits. Score B is the negative norm $\rho$ of the 256-d projector output.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figs/fig2_rho_vs_chi.png}
+\caption{Projector norm after 300 steps. Fit images match the $\chi_{256}$ target (mean 16.0); unseen normals do not (median $\approx11$).}
+\label{fig:rho}
+\end{figure}
+
+The regularizer reaches its target on the training images (KS distance 0.28 to $\chi_{256}$), but not on held-out normals (KS 0.92; Fig.~\ref{fig:rho}). The $\chi_{256}$ threshold flags 92.9\% and 94.5\% of hold images at $\alpha=0.05$ and 0.10, and the pilot with 100 and 1000 steps behaves the same (0.84--0.96). With each image seen about 65 times, the norm constraint appears to be met by memorization rather than as a property of the representation. Conformal calibration of the same score is valid on hold (0.035/0.088) and inflated on MVTec AD test normals (0.108/0.181, $p=0.0008$). As a detector, B reaches AUROC 0.778, not significantly above A (0.751, $p=0.60$).
+
+%=====================================================================
+\section{Discussion}
+
+The clean official splits of three benchmarks behave differently: VisA's test normals are exchangeable with its training normals, MVTec AD's are not, and MPDD's are partly shifted in two categories. Protocols that calibrate on training normals and report test FPR, or that pool test normals into calibration, therefore inherit a dataset-specific bias. The no-change results on M2AD and AeBAD-S in~\cite{choi2026anchored} suggest that MVTec AD may not be alone. PatchCore, the most accurate detector, is also among the most affected, so high AUROC does not imply a transferable threshold.
+
+We recommend that small-data AD studies (i)~report FPR at fixed $\alpha$ on held-out and on deployment-condition normals together with the smallest attainable $\alpha$; (ii)~check exchangeability per dataset, using a score-shift AUROC or simple image statistics; (iii)~recalibrate on deployment normals rather than pool them; and (iv)~validate any theoretical null on held-out normals before relying on it.
+
+\noindent\textbf{Limitations.} Three datasets (MPDD with only six categories) and one ViT size; PolarReg was run on MVTec AD only, in one configuration. \pone{} uses a coreset on MVTec AD and a full bank on VisA; comparisons are paired within each dataset. Test/good is small (12--60 images per MVTec AD category) and shared across splits. Image statistics show that the MVTec AD test normals differ, but not why; only the dataset authors can confirm the acquisition history. We did not evaluate other benchmarks such as M2AD, AeBAD and MVTec AD~2. A pre-registered attempt at label-free recalibration by weighted conformal prediction~\cite{tibshirani2019covariate} on image statistics restored FPR on MVTec AD (0.108) but halved TPR, because heavily shifted test images receive weights too large to be flagged and image statistics partly encode defects.
+
+\noindent\textbf{Code and data.} All code, per-image scores, analysis scripts and the pre-registration are available at \url{https://github.com/ANONYMIZED} (link withheld for review).
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}
