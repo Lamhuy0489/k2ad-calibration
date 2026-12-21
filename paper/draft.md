@@ -70,16 +70,17 @@ We ask:
 - **Threshold and false-alarm calibration in industrial AD.** This is the closest line of work.
   - Bergmann et al. [2021] select thresholds on anomaly-free validation images and note that validation and test FPR may differ.
   - MVTec AD 2 [Heckler-Kram et al., 2026] shows that threshold choice does not track threshold-free metrics under lighting changes.
-  - Deng [2026] calibrates FAR with a distribution-free tolerance limit; with 150 normals, a 95%-confidence claim is possible only for FAR ≥ 1.98%.
+  - Deng [2026] fits a one-sided order-statistic tolerance limit to target-domain normal scores and pairs it with a chance-corrected spatial test. Experiments use ISP-AD and Magnetic Tile Defect, not MVTec AD or VisA. With 150 normals, a 95%-confidence claim is possible only for FAR ≥ 1.98%; a 1% target needs ≥ 299 normals. He notes that the guarantee does not cover later distribution shift.
   - Thai & Nguyen [2026] are closest to us. With a frozen DINOv2 PCA-residual scorer and k ∈ {1, 2, 4, 8} support images per category, they show that leave-one-out target-only calibration is resolution-limited (rank floor 1/(k+1)) and fragile under four synthetic corruptions: FAR 0.341 at nominal 0.20 on Gaussian-noised MVTec AD at k = 4. They derive how many i.i.d. categories a distribution-free certificate needs (≥ 14, 29, 59 at α = 0.20, 0.10, 0.05).
     - They also observe that MVTec AD is anti-conservative under every corruption, including mild blur and brightness changes (FAR 0.21–0.22 at k = 4), whereas VisA stays conservative (0.13–0.15). They state that the analysis "does not address the underlying reasons" for this difference.
     - Their clean, uncorrupted condition on MVTec AD already gives FAR 0.212 at nominal 0.20 (0.257 after fold matching).
-  - Choi [2026] recalibrates thresholds from unlabeled score streams under appearance shift, robust to defect prevalence.
+  - Choi [2026] recalibrates thresholds online from unlabeled score streams (Compensated Tail Anchoring). The threshold follows a low quantile of the stream, corrected for the estimated defect fraction. The method was developed on MVTec AD and VisA and confirmed on other datasets under synthetic shifts and real illumination change (M2AD).
+    - Incidentally, his tables show that a threshold set on held-out *training* normals already exceeds its nominal 5% FPR on the *test* stream before any change: 8.7% on M2AD and 13.3% on AeBAD-S. On MPDD he notes that "the low tail of the test images lies above that of the calibration images". He does not analyse this offset.
   - Zhang et al. [2026, CertDefect] share one normal reference across products, with a finite-sample bound on false alarms per shift.
   - Zhang et al. [2026, review] argue that alarm metrics must be reported separately from ranking metrics and that rank-based thresholds need exchangeable normals.
-  - **Difference.** These works study synthetic or illumination shift, or sample-size limits. None measures whether the *clean* official test normals are exchangeable with the training normals against a same-distribution held-out control, and none tests a regularizer-induced theoretical null.
+  - **Difference.** These works study synthetic or illumination shift, or sample-size limits. None measures whether the *clean* official test normals are exchangeable with the training normals against a same-distribution held-out control (Choi's no-change FPRs hint at such an offset on other datasets but are not analysed), and none tests a regularizer-induced theoretical null.
     - Our §4.3–4.3b give a candidate explanation for the MVTec-vs-VisA contrast of Thai & Nguyen [2026]: MVTec AD's test normals are already shifted before any corruption is applied. We have not re-run their protocol, so this link is a hypothesis [likely].
-  <!-- Đã đọc toàn văn Thai & Nguyen (2026-12-21). Deng 2608.15090 và Choi 2612.09701 mới đọc tóm tắt; phải đọc toàn văn trước khi nộp. -->
+  <!-- Đã đọc toàn văn Thai & Nguyen, Deng, Choi (2026-12-21). -->
 
 ## 3. Setup
 
@@ -235,6 +236,7 @@ On VisA (12 categories, 10 splits), image AUROC is 0.894 for P1, 0.895 for P2 an
   - Clean images alone produce an MVTec−VisA gap of 0.07–0.09 for the PatchCore detectors. Thai & Nguyen report a gap of 0.11–0.14 averaged over corruptions.
   - The clean shift therefore plausibly accounts for a large part of their contrast, with corruption adding the rest [likely].
   - This is not a reproduction. Our scores come from memory banks built on the fit split rather than from a k-shot PCA-residual scorer, and they do not report clean VisA FAR, so the two gaps cannot be decomposed exactly.
+- Choi [2026] reports fixed-threshold FPRs above nominal before any induced change on M2AD (8.7% at 5%) and AeBAD-S (13.3%). The train/test normal offset may therefore not be unique to MVTec AD among industrial benchmarks; VisA is the exception we can confirm, not necessarily the rule [speculative].
 - The practical consequence is that exchangeability has to be checked per dataset. Pooling test normals into calibration, or tuning thresholds on test normals, is harmless on VisA but biased on MVTec AD.
 
 ### 4.4 Q3: Recalibration on deployment-condition normals

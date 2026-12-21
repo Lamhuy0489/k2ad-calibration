@@ -1,6 +1,6 @@
 # Tra cứu tính mới (2026-12-20; cập nhật 2026-12-21 sau khi chạy VisA)
 
-Phạm vi: tìm kiếm web và tóm tắt arXiv. **Đã đọc toàn văn Thai & Nguyen (2026-12-21)**; các bài còn lại mới đọc tóm tắt.
+Phạm vi: tìm kiếm web và tóm tắt arXiv. **Đã đọc toàn văn Thai & Nguyen, Deng và Choi (2026-12-21)**; các bài còn lại mới đọc tóm tắt.
 
 ## Các bài gần nhất
 
@@ -103,3 +103,22 @@ Phạm vi: tìm kiếm web và tóm tắt arXiv. **Đã đọc toàn văn Thai &
   - Bài MVTec AD (CVPR 2019) nói ảnh được chụp dưới ánh sáng kiểm soát chặt, và với một số lớp vật thể thì ánh sáng được thay đổi có chủ đích. Cần đọc lại để biết lớp nào và có áp dụng riêng cho test không.
   - Các bài về shift như MVTec AD 2, ShiftBench (arXiv 2612.00491) và SPARC (arXiv 2608.18585) đều dùng shift được thiết kế hoặc tổng hợp.
   - Nguồn: https://www.mvtec.com/fileadmin/Redaktion/mvtec.com/05_research_teaching/datasets/mvtec_ad.pdf, https://arxiv.org/pdf/2612.00491, https://arxiv.org/pdf/2608.18585
+
+## Đọc toàn văn Deng và Choi (2026-12-21)
+
+**Deng, arXiv:2608.15090 (ĐH Đồng Tế):**
+- Dùng tolerance limit thứ tự một phía cho FPR, kèm phép kiểm định không gian "paired-minus-crossed".
+- Dữ liệu: ISP-AD và Magnetic Tile. **Không dùng MVTec hay VisA.** Calibration làm trên normal của miền đích.
+- Không đo lệch train/test. Chỉ nói rằng khi có shift thì phải theo dõi và calibrate lại.
+- **Trùng với ta: thấp.** [Chắc chắn] Chỉ dùng để trích ý "α nhỏ nhất đạt được" (150 ảnh → FAR ≥ 1.98%).
+
+**Choi, arXiv:2612.09701:**
+- Phương pháp CTA: hiệu chỉnh ngưỡng online, không cần nhãn, bền với tỉ lệ lỗi tăng. Phát triển trên MVTec và VisA, xác nhận trên các bộ khác với shift tổng hợp và trên M2AD với ánh sáng thật.
+- Giao thức gần ta: calibration là 40% train/good, test chia thành stream và audit.
+- **Phát hiện phụ đáng chú ý:** với điều kiện "không đổi", ngưỡng cố định đã vượt nominal 5%: M2AD 8.7%, AeBAD-S 13.3%. Với MPDD, Choi ghi rằng "the low tail of the test images lies above that of the calibration images". Tức là lệch train/test kiểu của ta có thể có ở các bộ khác. Choi không phân tích điều này.
+- Tôi chưa tìm thấy số FPR của điều kiện "không đổi" trên MVTec trong bài; phần này chỉ có WBE (lỗi cân bằng xấu nhất).
+- **Trùng với ta:** trung bình ở Q3, vì hiệu chỉnh lại là việc Choi làm tốt hơn và không cần nhãn. Thấp ở Q2: Choi không đo exchangeability trên ảnh sạch. [Có khả năng cao]
+- **Hệ quả cho bài:**
+  1. Trích Choi như bằng chứng gián tiếp rằng hiện tượng có thể không riêng MVTec (M2AD, AeBAD-S).
+  2. Phần giới hạn nên nói rằng recalibration của ta (dùng ảnh có nhãn normal) là phương án đơn giản hơn CTA.
+  3. Nếu muốn mở rộng, MPDD, AeBAD-S và M2AD là các bộ tiếp theo đáng thử bằng đúng pipeline (stage 1 + image stats).
