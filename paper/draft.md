@@ -1,6 +1,6 @@
 <!-- Bản nháp v1 (2026-12-21): thêm VisA làm đối chứng âm. Viết bằng tiếng Anh để nộp; ghi chú cho tác giả viết bằng tiếng Việt trong <!-- -->.
      Mọi con số lấy từ results/calib/report_calib.md, results/calib_visa/report_calib.md, results/stage1_v1, results/stage1_visa, results/stage2_{pilot,full}.
-     Trích dẫn đánh dấu [CHECK] cần đối chiếu lại thông tin xuất bản trước khi nộp. -->
+     Trích dẫn đã kiểm tra ngày 2026-12-21 (xem paper/citation_check.md). -->
 
 # Theoretical Nulls Do Not Transfer: An Empirical Study of False-Alarm Calibration for Small-Data Industrial Anomaly Detection
 
@@ -56,7 +56,7 @@ We ask:
 
 - **Memory-bank and foundation-feature AD.**
   - PatchCore [Roth et al., 2022] scores patches by nearest-neighbour distance to a coreset of normal patch features.
-  - AnomalyDINO [Damm et al., 2025, CHECK] applies the same idea to DINOv2 [Oquab et al., 2024] patch tokens in the few-shot regime.
+  - AnomalyDINO [Damm et al., 2025] applies the same idea to DINOv2 [Oquab et al., 2024] patch tokens in the few-shot regime.
   - Benchmarks: MVTec AD [Bergmann et al., 2019; 2021], VisA [Zou et al., 2022], MVTec LOCO [Bergmann et al., 2022].
   - These works report threshold-free metrics.
 - **JEPA regularizers.**
@@ -65,11 +65,11 @@ We ask:
   - Its evidence comes from ImageNet-scale pretraining; we test the small-data, fine-tuning regime.
 - **Conformal anomaly detection.**
   - Split-conformal p-values give finite-sample marginal FPR control under exchangeability [Vovk et al., 2005; Laxhammar & Falkman, 2015; Bates et al., 2023].
-  - Conditional on the calibration set, FPR follows a Beta law [Vovk, 2012, CHECK; Angelopoulos & Bates, 2021].
+  - Conditional on the calibration set, FPR follows a Beta law [Vovk, 2012; Angelopoulos & Bates, 2021].
   - Under covariate shift, validity can be restored by likelihood-ratio weighting [Tibshirani et al., 2019; applied to anomaly scores in Araz & Spannowsky, 2026]. We use the simpler remedy of recalibrating on target normals.
 - **Threshold and false-alarm calibration in industrial AD.** This is the closest line of work.
   - Bergmann et al. [2021] select thresholds on anomaly-free validation images and note that validation and test FPR may differ.
-  - MVTec AD 2 [Heckler-Kram et al., 2025, CHECK] shows that threshold choice does not track threshold-free metrics under lighting changes.
+  - MVTec AD 2 [Heckler-Kram et al., 2026] shows that threshold choice does not track threshold-free metrics under lighting changes.
   - Deng [2026] calibrates FAR with a distribution-free tolerance limit; with 150 normals, a 95%-confidence claim is possible only for FAR ≥ 1.98%.
   - Thai & Nguyen [2026] are closest to us. With a frozen DINOv2 PCA-residual scorer and k ∈ {1, 2, 4, 8} support images per category, they show that leave-one-out target-only calibration is resolution-limited (rank floor 1/(k+1)) and fragile under four synthetic corruptions: FAR 0.341 at nominal 0.20 on Gaussian-noised MVTec AD at k = 4. They derive how many i.i.d. categories a distribution-free certificate needs (≥ 14, 29, 59 at α = 0.20, 0.10, 0.05).
     - They also observe that MVTec AD is anti-conservative under every corruption, including mild blur and brightness changes (FAR 0.21–0.22 at k = 4), whereas VisA stays conservative (0.13–0.15). They state that the analysis "does not address the underlying reasons" for this difference.
@@ -138,7 +138,7 @@ B was run on MVTec AD only. On VisA we evaluate P1, P2 and A, which suffices for
 - The pre-registered gate (≥ 0.78 overall) was **not met**.
 - Norm-based global scores are therefore not competitive detectors in this regime. We use them below only as calibration subjects.
 
-On VisA (12 categories, 10 splits), image AUROC is 0.894 for P1, 0.895 for P2 and 0.615 for A. Mean pixel AUROC on split 0 is 0.976 (P1) and 0.947 (P2). Image AUROC is below commonly reported PatchCore results on VisA (≈ 0.95) [CHECK], most likely because the wide images are squashed to 224 px. Since FPR depends only on normal images, this does not affect the calibration question.
+On VisA (12 categories, 10 splits), image AUROC is 0.894 for P1, 0.895 for P2 and 0.615 for A. Mean pixel AUROC on split 0 is 0.976 (P1) and 0.947 (P2). Image AUROC is below the 0.924 reported for PatchCore-WRN50 on the VisA 1-class protocol by Zou et al. [2022, Table 6], most likely because the wide images are squashed to 224 px. Since FPR depends only on normal images, this does not affect the calibration question.
 
 <!-- Bảng AUROC theo category đưa vào phụ lục: results/stage2_full/report2.md -->
 
@@ -216,8 +216,10 @@ On VisA (12 categories, 10 splits), image AUROC is 0.894 for P1, 0.895 for P2 an
   - A cross-validated logistic classifier on these statistics separates test/good from train/good in **12 of 15 MVTec AD categories** (permutation p ≤ 0.02, median CV AUROC 0.87; carpet 1.00, leather 1.00, screw 1.00, metal_nut 0.98, hazelnut 0.96). It separates them in **0 of 12 VisA categories** (median 0.51).
   - Univariately, 52% of (category, statistic) pairs differ on MVTec AD after Benjamini–Hochberg correction, against 0% on VisA.
   - The differences are global photometric shifts. Leather test normals are more saturated (+3.2 train IQR). Carpet, hazelnut and metal_nut test normals have brighter dark regions and background (+1.7 to +2.7 IQR). Screw test normals are darker (−1.5 to −1.7 IQR).
-  - This is consistent with MVTec AD's test normals having been captured under different illumination or camera settings, while VisA's normals come from a single pool. The data show the shift but not its physical source [likely].
-  - The MVTec AD paper states that images were acquired under highly controlled illumination, with illumination deliberately varied for some object classes [Bergmann et al., 2019; CHECK exact wording and which classes]. Such deliberate variation should affect train and test alike, so it does not by itself explain a train/test difference. We found no report of a systematic photometric difference between the train/good and test/good images of the original MVTec AD. Benchmarks that study illumination shift do so by design: MVTec AD 2 adds brighter and darker test splits, and ShiftBench [2026, CHECK] applies synthetic shifts to MVTec AD test images.
+  - This is consistent with MVTec AD's test normals having been captured under different illumination or camera settings, while VisA's 1-class protocol assigns 90% of each category's normal images to train and 10% to test from one pool [Zou et al., 2022, §4]. The data show the shift but not its physical source [likely].
+  - The MVTec AD paper states: "The images were acquired under highly controlled illumination conditions. For some object classes, however, the illumination was altered intentionally to increase variability" [Bergmann et al., 2019, §3]. It does not say which classes, nor whether the variation differs between the training and test sets. It also does not describe how the defect-free test images were acquired relative to the training images.
+    - Two observations argue against this deliberate variation as the full explanation. First, we find strong train/test separation in texture categories (carpet, leather, tile, wood), which the quoted sentence does not cover. Second, variation applied to the whole pool should affect train and test alike.
+    - We found no report of a systematic photometric difference between the train/good and test/good images of the original MVTec AD. Benchmarks that study illumination shift do so by design: MVTec AD 2 adds brighter and darker test splits, and ShiftBench [Nouri et al., 2026] applies synthetic shifts to MVTec AD test images.
 - Image-level separability does **not** predict which MVTec AD categories inflate FPR (Spearman −0.15 to 0.19 across categories, all n.s.). Screw, for example, is perfectly separable by brightness, yet PatchCore's FPR there is not among the worst.
   - The photometric shift is nearly universal on MVTec AD. Whether it inflates FPR depends on how sensitive each detector's features are to it. This matches the moderate cross-detector agreement in §4.3 [likely].
   - It also suggests a practical check that needs no detector at all: compare simple image statistics between calibration and deployment normals.
@@ -284,26 +286,26 @@ Compute (one Kaggle T4):
 
 ## References
 
-<!-- [CHECK] = kiểm tra năm, hội nghị, tác giả trước khi nộp. -->
 - Angelopoulos, A. N., & Bates, S. (2021). A gentle introduction to conformal prediction and distribution-free uncertainty quantification. arXiv:2107.07511.
-- Balestriero, R., & LeCun, Y. (2025). LeJEPA: Provable and scalable self-supervised learning without the heuristics. arXiv. [CHECK]
 - Araz, J. Y., & Spannowsky, M. (2026). Conformal calibration and look-elsewhere effect in anomaly detection for new-physics searches. arXiv:2606.13780.
-- Bates, S., Candès, E., Lei, L., Romano, Y., & Sesia, M. (2023). Testing for outliers with conformal p-values. *Annals of Statistics*.
-- Bergmann, P., Fauser, M., Sattlegger, D., & Steger, C. (2019). MVTec AD — a comprehensive real-world dataset for unsupervised anomaly detection. *CVPR*.
+- Balestriero, R., & LeCun, Y. (2025). LeJEPA: Provable and scalable self-supervised learning without the heuristics. arXiv:2511.08544.
+- Bates, S., Candès, E., Lei, L., Romano, Y., & Sesia, M. (2023). Testing for outliers with conformal p-values. *Annals of Statistics*, 51(1), 149–178.
 - Bergmann, P., Batzner, K., Fauser, M., Sattlegger, D., & Steger, C. (2021). The MVTec anomaly detection dataset. *IJCV*.
 - Bergmann, P., Batzner, K., Fauser, M., Sattlegger, D., & Steger, C. (2022). Beyond dents and scratches: Logical constraints in unsupervised anomaly detection and localization. *IJCV*.
+- Bergmann, P., Fauser, M., Sattlegger, D., & Steger, C. (2019). MVTec AD — a comprehensive real-world dataset for unsupervised anomaly detection. *CVPR*.
 - Choi, J. (2026). Adapt to the light, not to the defects: Anchored threshold recalibration for visual anomaly detection. arXiv:2612.09701.
-- Damm, S., et al. (2025). AnomalyDINO: Boosting patch-based few-shot anomaly detection with DINOv2. *WACV*. [CHECK]
+- Damm, S., Laszkiewicz, M., Lederer, J., & Fischer, A. (2025). AnomalyDINO: Boosting patch-based few-shot anomaly detection with DINOv2. *WACV*. arXiv:2405.14529.
+- Das, R., & Chaudhari, P. (2026). LeJEPA features are not isotropic, and should not be. arXiv:2611.31216.
 - Deng, J. (2026). Distribution-free false-alarm calibration and chance-corrected spatial evaluation for industrial anomaly detection. arXiv:2608.15090.
-- Das, & Chaudhari (2026). LeJEPA features are not isotropic, and should not be. arXiv:2611.31216. [CHECK full author names]
-- Heckler-Kram, L., et al. (2025). The MVTec AD 2 dataset: Advanced scenarios for unsupervised anomaly detection. arXiv:2503.21622. [CHECK authors]
-- Laxhammar, R., & Falkman, G. (2015). Inductive conformal anomaly detection for sequential detection of anomalous sub-trajectories. *Annals of Mathematics and Artificial Intelligence*. [CHECK]
+- Heckler-Kram, L., Neudeck, J.-H., Scheler, U., König, R., & Steger, C. (2026). The MVTec AD 2 dataset: Advanced scenarios for unsupervised anomaly detection. *IJCV*, 134, 175. doi:10.1007/s11263-026-02743-0. arXiv:2503.21622.
+- Laxhammar, R., & Falkman, G. (2015). Inductive conformal anomaly detection for sequential detection of anomalous sub-trajectories. *Annals of Mathematics and Artificial Intelligence*, 74(1–2), 67–94.
+- Nouri, F., Talemi, N. A., Afghah, F., Camp, J., & Kashiani, H. (2026). ShiftBench: A robustness benchmark for industrial visual anomaly detection under distribution shift. arXiv:2612.00491.
 - Oquab, M., et al. (2024). DINOv2: Learning robust visual features without supervision. *TMLR*.
 - Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., & Gehler, P. (2022). Towards total recall in industrial anomaly detection. *CVPR*.
 - Thai, G. H., & Nguyen, T. A. (2026). How many categories are enough? Distribution-free certification limits for few-shot anomaly thresholds. arXiv:2610.00236.
 - Tibshirani, R. J., Foygel Barber, R., Candès, E., & Ramdas, A. (2019). Conformal prediction under covariate shift. *NeurIPS*.
+- Vovk, V. (2012). Conditional validity of inductive conformal predictors. *ACML*, PMLR 25, 475–490.
 - Vovk, V., Gammerman, A., & Shafer, G. (2005). *Algorithmic Learning in a Random World*. Springer.
-- Vovk, V. (2012). Conditional validity of inductive conformal predictors. *ACML*. [CHECK]
 - Zhang, J., Wen, X., & Chen, Y. (2026). CertDefect: Sharing normal images for reliable industrial inspection. arXiv:2612.08863.
 - Zhang, J., Zhang, W., Low, F. W., Mun, H. K., Tan, P., & Hum, Y. C. (2026). Data-usage protocols in industrial anomaly detection: A critical review. arXiv:2612.03819.
 - Zou, Y., Jeong, J., Pemula, L., Zhang, D., & Dabeer, O. (2022). SPot-the-difference self-supervised pre-training for anomaly detection and segmentation. *ECCV*.
