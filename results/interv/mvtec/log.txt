@@ -1,0 +1,47 @@
+06:50:02 mvtec/bottle: train=209 test_good=20 defect=63 val=0
+06:50:02 mvtec/cable: train=224 test_good=58 defect=92 val=0
+06:50:02 mvtec/capsule: train=219 test_good=23 defect=109 val=0
+06:50:02 mvtec/carpet: train=280 test_good=28 defect=89 val=0
+06:50:02 mvtec/grid: train=264 test_good=21 defect=57 val=0
+06:50:02 mvtec/hazelnut: train=391 test_good=40 defect=70 val=0
+06:50:02 mvtec/leather: train=245 test_good=32 defect=92 val=0
+06:50:02 mvtec/metal_nut: train=220 test_good=22 defect=93 val=0
+06:50:02 mvtec/pill: train=267 test_good=26 defect=141 val=0
+06:50:02 mvtec/screw: train=320 test_good=41 defect=119 val=0
+06:50:02 mvtec/tile: train=230 test_good=33 defect=84 val=0
+06:50:02 mvtec/toothbrush: train=60 test_good=12 defect=30 val=0
+06:50:02 mvtec/transistor: train=213 test_good=60 defect=40 val=0
+06:50:02 mvtec/wood: train=247 test_good=19 defect=60 val=0
+06:50:02 mvtec/zipper: train=240 test_good=32 defect=119 val=0
+06:50:12 device cuda args {'data': '/kaggle/input', 'out': '/kaggle/working/interv', 'ds': 'mvtec', 'K': 10, 'bs': 32, 'mock': False, 'cats': 'all'}
+06:50:40 mvtec/bottle: đặc trưng 27s
+06:52:44 mvtec/bottle: xong 151s (tổng 151s)
+06:53:19 mvtec/cable: đặc trưng 35s
+06:56:40 mvtec/cable: xong 236s (tổng 387s)
+06:57:11 mvtec/capsule: đặc trưng 32s
+07:00:11 mvtec/capsule: xong 211s (tổng 598s)
+07:00:49 mvtec/carpet: đặc trưng 38s
+07:04:35 mvtec/carpet: xong 264s (tổng 863s)
+07:05:02 mvtec/grid: đặc trưng 27s
+07:07:53 mvtec/grid: xong 198s (tổng 1061s)
+07:08:39 mvtec/hazelnut: đặc trưng 46s
+07:14:48 mvtec/hazelnut: xong 415s (tổng 1476s)
+07:15:21 mvtec/leather: đặc trưng 33s
+07:18:40 mvtec/leather: xong 231s (tổng 1708s)
+07:19:06 mvtec/metal_nut: đặc trưng 26s
+07:21:52 mvtec/metal_nut: xong 191s (tổng 1899s)
+07:22:29 mvtec/pill: đặc trưng 36s
+07:26:57 mvtec/pill: xong 304s (tổng 2204s)
+07:27:35 mvtec/screw: đặc trưng 37s
+07:33:11 mvtec/screw: xong 374s (tổng 2579s)
+07:33:41 mvtec/tile: đặc trưng 29s
+07:36:36 mvtec/tile: xong 204s (tổng 2784s)
+07:36:46 mvtec/toothbrush: đặc trưng 9s
+07:37:01 mvtec/toothbrush: xong 24s (tổng 2809s)
+07:37:31 mvtec/transistor: đặc trưng 29s
+07:39:55 mvtec/transistor: xong 173s (tổng 2982s)
+07:40:25 mvtec/wood: đặc trưng 30s
+07:43:00 mvtec/wood: xong 185s (tổng 3168s)
+07:43:32 mvtec/zipper: đặc trưng 30s
+07:47:11 mvtec/zipper: xong 250s (tổng 3419s)
+07:47:12 XONG

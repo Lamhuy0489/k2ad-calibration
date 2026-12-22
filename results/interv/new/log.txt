@@ -1,0 +1,26 @@
+07:58:30 btad/01: train=400 test_good=21 defect=49 val=0
+07:58:30 btad/02: train=399 test_good=30 defect=200 val=0
+07:58:30 btad/03: train=1000 test_good=400 defect=41 val=0
+07:58:30 loco/breakfast_box: train=351 test_good=102 defect=173 val=62
+07:58:30 loco/juice_bottle: train=335 test_good=94 defect=236 val=54
+07:58:30 loco/pushpins: train=372 test_good=138 defect=172 val=69
+07:58:30 loco/screw_bag: train=360 test_good=122 defect=219 val=60
+07:58:30 loco/splicing_connectors: train=360 test_good=119 defect=193 val=60
+07:58:40 device cuda args {'data': '/kaggle/input', 'out': '/kaggle/working/interv', 'ds': 'btad,loco', 'K': 10, 'bs': 32, 'mock': False, 'cats': 'all'}
+07:59:26 btad/01: đặc trưng 45s
+08:04:09 btad/01: xong 328s (tổng 328s)
+08:04:57 btad/02: đặc trưng 48s
+08:13:26 btad/02: xong 557s (tổng 886s)
+08:15:15 btad/03: đặc trưng 109s
+09:02:34 btad/03: xong 2947s (tổng 3833s)
+09:03:46 loco/breakfast_box: đặc trưng 72s
+09:12:10 loco/breakfast_box: xong 576s (tổng 4410s)
+09:13:10 loco/juice_bottle: đặc trưng 60s
+09:22:08 loco/juice_bottle: xong 597s (tổng 5007s)
+09:23:17 loco/pushpins: đặc trưng 69s
+09:33:06 loco/pushpins: xong 658s (tổng 5666s)
+09:34:18 loco/screw_bag: đặc trưng 70s
+09:44:20 loco/screw_bag: xong 673s (tổng 6340s)
+09:45:29 loco/splicing_connectors: đặc trưng 68s
+09:54:53 loco/splicing_connectors: xong 632s (tổng 6972s)
+09:54:54 XONG
