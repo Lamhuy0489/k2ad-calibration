@@ -1,0 +1,22 @@
+17:54:52 {'data': '/kaggle/input', 'out': '/kaggle/working/blocks', 'ds': 'mvtec', 'cats': 'tile,toothbrush,transistor,wood,zipper', 'det': 'P1,P2', 'reps': 20, 'mock': False} threads 2 [('tile', 230, 117), ('toothbrush', 60, 42), ('transistor', 213, 100), ('wood', 247, 79), ('zipper', 240, 151)]
+17:57:26 mvtec tile đặc trưng 142s
+18:14:39 mvtec tile P1 D xong 1175s
+18:15:52 mvtec tile P2 D xong 1248s
+18:16:00 mvtec tile xong 1256s
+18:16:42 mvtec toothbrush đặc trưng 42s
+18:17:56 mvtec toothbrush P1 D xong 116s
+18:18:02 mvtec toothbrush P2 D xong 121s
+18:18:03 mvtec toothbrush xong 123s
+18:20:08 mvtec transistor đặc trưng 125s
+18:32:12 mvtec transistor P1 D xong 849s
+18:33:09 mvtec transistor P2 D xong 906s
+18:33:16 mvtec transistor xong 912s
+18:35:19 mvtec wood đặc trưng 123s
+18:51:03 mvtec wood P1 D xong 1067s
+18:52:01 mvtec wood P2 D xong 1125s
+18:52:08 mvtec wood xong 1132s
+18:54:36 mvtec zipper đặc trưng 148s
+19:14:28 mvtec zipper P1 D xong 1340s
+19:15:46 mvtec zipper P2 D xong 1418s
+19:15:54 mvtec zipper xong 1427s
+19:15:54 XONG

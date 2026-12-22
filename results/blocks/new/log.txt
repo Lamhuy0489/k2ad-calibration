@@ -1,0 +1,26 @@
+19:08:26 {'data': '/kaggle/input', 'out': '/kaggle/working/blocks', 'ds': 'btad,loco', 'cats': 'all', 'det': 'P2', 'reps': 20, 'mock': False} threads 2 [('01', 400, 70), ('02', 399, 230), ('03', 1000, 441), ('breakfast_box', 351, 275), ('juice_bottle', 335, 330), ('pushpins', 372, 310), ('screw_bag', 360, 341), ('splicing_connectors', 360, 312)]
+19:09:57 btad 01 đặc trưng 89s
+19:12:15 btad 01 P2 D xong 227s
+19:12:30 btad 01 xong 242s
+19:14:16 btad 02 đặc trưng 105s
+19:17:20 btad 02 P2 D xong 290s
+19:17:42 btad 02 xong 312s
+19:22:13 btad 03 đặc trưng 271s
+19:38:13 btad 03 P2 D xong 1231s
+19:39:35 btad 03 xong 1313s
+19:41:46 loco breakfast_box đặc trưng 131s
+19:44:14 loco breakfast_box P2 D xong 279s
+19:44:35 loco breakfast_box xong 301s
+19:46:34 loco juice_bottle đặc trưng 119s
+19:49:05 loco juice_bottle P2 D xong 270s
+19:49:25 loco juice_bottle xong 290s
+19:51:37 loco pushpins đặc trưng 132s
+19:54:27 loco pushpins P2 D xong 302s
+19:54:48 loco pushpins xong 323s
+19:57:04 loco screw_bag đặc trưng 136s
+20:00:12 loco screw_bag P2 D xong 324s
+20:00:34 loco screw_bag xong 346s
+20:02:44 loco splicing_connectors đặc trưng 131s
+20:05:33 loco splicing_connectors P2 D xong 299s
+20:05:55 loco splicing_connectors xong 321s
+20:05:55 XONG

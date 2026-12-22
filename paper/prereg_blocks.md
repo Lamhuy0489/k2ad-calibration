@@ -20,3 +20,26 @@
 **Diễn giải.** Giả thuyết được ủng hộ nếu đạt cả mục 1 và 2. Chỉ đạt mục 1: cụm có thật nhưng không phải nguyên nhân chính. Không đạt mục 1: không kết luận được, vì tên file có thể đã bị xáo trộn.
 
 **Giới hạn biết trước.** Tên file chỉ là đại diện gián tiếp cho mẫu vật. Bộ dữ liệu không công bố mã mẫu vật.
+
+---
+
+## Kết quả (thêm sau khi chạy, 2026-12-22; không sửa phần trên)
+
+MVTec AD, P1, α = 0.10 (P2 trong ngoặc):
+
+| Mục | Kết quả | Theo tiêu chí |
+|---|---|---|
+| 1. Cụm có tồn tại | FPR hold 0.082 → 0.118, p = 0.001 (0.092 → 0.111, p = 0.004) | **Đạt** |
+| 2. Giải thích category | Spearman 0.15, p = 0.59 (0.29, p = 0.29) | **Không đạt** |
+| 3. CV+ theo khối | Vượt mức giảm 17%, TPR −0.011 (28%, −0.008) | **Không đạt** |
+| 4. CV+ k-means | Vượt mức giảm 62% nhưng TPR −0.133 (96%, −0.031) | P1 **không đạt**; P2 đạt |
+| 5. VisA (P2) | Hold tăng 0.100 → 0.111, p = 0.005; MVTec > VisA: p = 0.36 | Không phân biệt được hai bộ |
+
+**Kết luận theo quy tắc đã khóa:** chỉ đạt mục 1, nên cụm có thật nhưng không phải nguyên nhân chính.
+
+Ở α = 0.05, mục 1 đạt (P1 p = 0.013, P2 p = 0.001), mục 2 không đạt (0.44, p = 0.098; 0.24, p = 0.40).
+
+**Post hoc.**
+- Kết quả P2 đạt ở mục 4 không hơn việc hạ α: CV+ ngẫu nhiên ở α = 0.05 cho FPR 0.088 / TPR 0.926, còn k-means ở α = 0.10 cho 0.103 / 0.921. Với P1, k-means kém hơn hẳn (0.143 / 0.845 so với 0.124 / 0.958).
+- Độ mới của ảnh (`images.csv`, nn_dist: khoảng cách từ đặc trưng DINOv2 trung bình tới ảnh train gần nhất; AUROC test/good so với train leave-one-out): MVTec trung vị 0.61, 14/15 category > 0.5; VisA 0.49. Độ mới tương quan với phần thổi: P1 0.72 (p = 0.003), P2 0.66 (p = 0.007). Đây là khám phá, và chính nó cũng là một khoảng cách láng giềng gần nhất, nên mô tả hiện tượng nhiều hơn là giải thích.
+- 5 category chiếm 88% (P1) và 95% (P2) tổng phần thổi.

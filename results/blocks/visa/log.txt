@@ -1,0 +1,38 @@
+17:54:50 {'data': '/kaggle/input', 'out': '/kaggle/working/blocks', 'ds': 'visa', 'cats': 'all', 'det': 'P2', 'reps': 20, 'mock': False} threads 2 [('candle', 900, 200), ('capsules', 542, 160), ('cashew', 450, 150), ('chewinggum', 453, 150), ('fryum', 450, 150), ('macaroni1', 900, 200), ('macaroni2', 900, 200), ('pcb1', 904, 200), ('pcb2', 901, 200), ('pcb3', 905, 201), ('pcb4', 904, 201), ('pipe_fryum', 450, 150)]
+17:57:45 visa candle đặc trưng 173s
+18:09:11 visa candle P2 D xong 859s
+18:10:00 visa candle xong 908s
+18:11:56 visa capsules đặc trưng 116s
+18:16:20 visa capsules P2 D xong 380s
+18:16:43 visa capsules xong 403s
+18:18:21 visa cashew đặc trưng 98s
+18:21:05 visa cashew P2 D xong 262s
+18:21:22 visa cashew xong 280s
+18:23:01 visa chewinggum đặc trưng 99s
+18:25:39 visa chewinggum P2 D xong 257s
+18:25:55 visa chewinggum xong 273s
+18:27:31 visa fryum đặc trưng 95s
+18:30:04 visa fryum P2 D xong 249s
+18:30:20 visa fryum xong 264s
+18:33:13 visa macaroni1 đặc trưng 173s
+18:42:42 visa macaroni1 P2 D xong 742s
+18:43:26 visa macaroni1 xong 786s
+18:46:18 visa macaroni2 đặc trưng 171s
+18:55:42 visa macaroni2 P2 D xong 735s
+18:56:26 visa macaroni2 xong 780s
+18:59:11 visa pcb1 đặc trưng 165s
+19:08:39 visa pcb1 P2 D xong 734s
+19:09:24 visa pcb1 xong 779s
+19:12:18 visa pcb2 đặc trưng 173s
+19:21:41 visa pcb2 P2 D xong 737s
+19:22:25 visa pcb2 xong 781s
+19:25:18 visa pcb3 đặc trưng 172s
+19:34:46 visa pcb3 P2 D xong 740s
+19:35:31 visa pcb3 xong 785s
+19:38:24 visa pcb4 đặc trưng 174s
+19:47:52 visa pcb4 P2 D xong 741s
+19:48:37 visa pcb4 xong 786s
+19:50:11 visa pipe_fryum đặc trưng 94s
+19:52:46 visa pipe_fryum P2 D xong 249s
+19:53:02 visa pipe_fryum xong 265s
+19:53:02 XONG

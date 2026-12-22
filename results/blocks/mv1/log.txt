@@ -1,0 +1,22 @@
+17:54:37 {'data': '/kaggle/input', 'out': '/kaggle/working/blocks', 'ds': 'mvtec', 'cats': 'bottle,cable,capsule,carpet,grid', 'det': 'P1,P2', 'reps': 20, 'mock': False} threads 2 [('bottle', 209, 83), ('cable', 224, 150), ('capsule', 219, 132), ('carpet', 280, 117), ('grid', 264, 78)]
+17:56:37 mvtec bottle đặc trưng 108s
+18:08:01 mvtec bottle P1 D xong 792s
+18:08:52 mvtec bottle P2 D xong 843s
+18:08:57 mvtec bottle xong 848s
+18:11:12 mvtec cable đặc trưng 134s
+18:28:28 mvtec cable P1 D xong 1171s
+18:29:39 mvtec cable P2 D xong 1241s
+18:29:47 mvtec cable xong 1250s
+18:31:54 mvtec capsule đặc trưng 127s
+18:47:46 mvtec capsule P1 D xong 1079s
+18:48:50 mvtec capsule P2 D xong 1142s
+18:48:57 mvtec capsule xong 1150s
+18:51:26 mvtec carpet đặc trưng 149s
+19:14:30 mvtec carpet P1 D xong 1533s
+19:15:58 mvtec carpet P2 D xong 1621s
+19:16:07 mvtec carpet xong 1631s
+19:18:12 mvtec grid đặc trưng 125s
+19:37:09 mvtec grid P1 D xong 1261s
+19:38:21 mvtec grid P2 D xong 1334s
+19:38:28 mvtec grid xong 1340s
+19:38:28 XONG

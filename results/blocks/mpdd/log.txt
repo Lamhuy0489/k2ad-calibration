@@ -1,0 +1,26 @@
+17:55:01 {'data': '/kaggle/input', 'out': '/kaggle/working/blocks', 'ds': 'mpdd', 'cats': 'all', 'det': 'P1,P2', 'reps': 20, 'mock': False} threads 2 [('bracket_black', 289, 79), ('bracket_brown', 185, 77), ('bracket_white', 110, 60), ('connector', 128, 44), ('metal_plate', 54, 97), ('tubes', 122, 101)]
+17:57:58 mpdd bracket_black đặc trưng 161s
+18:22:34 mpdd bracket_black P1 D xong 1637s
+18:24:08 mpdd bracket_black P2 D xong 1731s
+18:24:16 mpdd bracket_black xong 1738s
+18:26:10 mpdd bracket_brown đặc trưng 115s
+18:36:23 mpdd bracket_brown P1 D xong 727s
+18:37:05 mpdd bracket_brown P2 D xong 770s
+18:37:10 mpdd bracket_brown xong 775s
+18:38:17 mpdd bracket_white đặc trưng 67s
+18:42:29 mpdd bracket_white P1 D xong 319s
+18:42:44 mpdd bracket_white P2 D xong 334s
+18:42:47 mpdd bracket_white xong 337s
+18:43:53 mpdd connector đặc trưng 66s
+18:48:46 mpdd connector P1 D xong 359s
+18:49:03 mpdd connector P2 D xong 376s
+18:49:05 mpdd connector xong 378s
+18:50:02 mpdd metal_plate đặc trưng 57s
+18:51:51 mpdd metal_plate P1 D xong 166s
+18:51:59 mpdd metal_plate P2 D xong 174s
+18:52:02 mpdd metal_plate xong 177s
+18:53:27 mpdd tubes đặc trưng 85s
+18:59:30 mpdd tubes P1 D xong 449s
+18:59:55 mpdd tubes P2 D xong 473s
+18:59:58 mpdd tubes xong 476s
+18:59:58 XONG
