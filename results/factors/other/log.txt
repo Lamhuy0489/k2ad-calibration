@@ -1,0 +1,24 @@
+17:56:51 {'data': '/kaggle/input', 'out': '/kaggle/working/factors', 'ds': 'mpdd,loco', 'cats': 'all', 'K': 10, 'mock': False} cuda 11
+18:04:26 mpdd bracket_black D xong 444s
+18:04:29 mpdd bracket_black xong 448s (tổng 448s)
+18:08:16 mpdd bracket_brown D xong 227s
+18:08:19 mpdd bracket_brown xong 229s (tổng 677s)
+18:10:02 mpdd bracket_white D xong 103s
+18:10:03 mpdd bracket_white xong 104s (tổng 781s)
+18:12:01 mpdd connector D xong 118s
+18:12:02 mpdd connector xong 119s (tổng 901s)
+18:12:55 mpdd metal_plate D xong 53s
+18:12:57 mpdd metal_plate xong 54s (tổng 955s)
+18:15:15 mpdd tubes D xong 138s
+18:15:17 mpdd tubes xong 140s (tổng 1095s)
+18:29:46 loco breakfast_box D xong 870s
+18:29:56 loco breakfast_box xong 880s (tổng 1975s)
+18:44:26 loco juice_bottle D xong 869s
+18:44:36 loco juice_bottle xong 880s (tổng 2855s)
+19:00:54 loco pushpins D xong 978s
+19:01:07 loco pushpins xong 990s (tổng 3845s)
+19:17:25 loco screw_bag D xong 978s
+19:17:38 loco screw_bag xong 992s (tổng 4837s)
+19:33:15 loco splicing_connectors D xong 936s
+19:33:28 loco splicing_connectors xong 949s (tổng 5786s)
+19:33:28 XONG

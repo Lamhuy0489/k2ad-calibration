@@ -20,3 +20,25 @@
 **Quy tắc dừng.** Nếu không nhánh nào đạt mức nguyên nhân chính, dừng tìm nguyên nhân và báo cáo rằng nguyên nhân chưa xác định được. Không thêm nhánh thứ năm trên MVTec AD.
 
 **Giới hạn.** Các can thiệp chỉ gần đúng; kết quả âm loại trừ phiên bản đã thử của từng nhóm, không loại trừ mọi dạng. Nội dung mới (vật liệu, mẫu vật khác) không can thiệp được bằng xử lý ảnh, nên chỉ có thể suy ra gián tiếp.
+
+---
+# Kết quả (2026-12-29, thêm sau khi chạy; phần trên giữ nguyên)
+
+MVTec AD, P1, α = 0.10, 15 category. Raw: hold 0.094, test 0.199, phần thổi 0.105.
+
+| Nhánh | Phần thổi | Loại bỏ | p | p Holm | TPR | Kết luận theo tiêu chí |
+|---|---|---|---|---|---|---|
+| G | 0.083 | 21% | 0.216 | 0.865 | 0.968 | không ủng hộ |
+| L | 0.110 | −4% | 0.773 | 0.958 | 0.967 | không ủng hộ |
+| R | 0.096 | 9% | 0.467 | 0.958 | 0.972 | không ủng hộ |
+| all | 0.067 | 36% | 0.319 | 0.958 | 0.976 | không ủng hộ (≥ 25% nhưng không có ý nghĩa thống kê) |
+
+- Giả dược hợp lệ: FPR hold 0.094 → 0.094 (P1), 0.095 → 0.108 (P2), đều dưới ngưỡng 0.02.
+- P2, α = 0.10: G −54%, L 0%, R −28%, all −13%; mọi p Holm = 1.
+- P1, α = 0.05: G 18%, L −21%, R −1%, all 19%; mọi p Holm = 1.
+- MPDD P1 (mô tả): R 42%, p Holm 0.875. LOCO P1 gần như không có phần thổi; LOCO P2 không nhánh nào giảm đáng kể.
+- **Quy tắc dừng được kích hoạt:** nguyên nhân chung chưa xác định được. Không thêm nhánh trên MVTec AD.
+
+**Quan sát hậu nghiệm, không phải bằng chứng xác nhận.** Phần thổi P1 theo category: leather 0.59 → 0.19 với G; carpet 0.21 → 0.00 với R; wood (0.36) và toothbrush (0.23) hầu như không đổi ở mọi nhánh. Phần giảm trung bình của "all" chủ yếu đến từ leather và carpet, còn grid tăng (0.05 → 0.17). Với P2, leather lại tăng khi dùng G (0.13 → 0.28), nên G không phải lời giải thích nhất quán ngay cả cho leather.
+
+**Toàn ảnh hay cục bộ (mô tả).** Với P1, shift AUROC của patch trung vị cao hơn patch lớn nhất ở 13/15 category, gợi ý sự lệch trải khắp ảnh hơn là do vài patch cá biệt.
